@@ -1,0 +1,19 @@
+{
+  "name": "FITPRO 99 — Split Studio",
+  "short_name": "FITPRO 99",
+  "description": "Lịch tập Gym 9:16 Split Studio & Lộ trình Thể Hình 6 Tháng",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#050507",
+  "theme_color": "#050507",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "./logo.png",
+      "sizes": "1600x1600",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
