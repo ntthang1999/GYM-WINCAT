@@ -1,0 +1,2813 @@
+<!DOCTYPE html>
+<html lang="vi" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>GYM WINCAT — 9:16 Split Studio (1m69 • 61kg)</title>
+    <!-- App Logo & Mobile Home Screen Icons (iOS & Android) -->
+    <link rel="icon" type="image/png" href="./logo.png">
+    <link rel="shortcut icon" type="image/png" href="./logo.png">
+    <link rel="apple-touch-icon" href="./logo.png">
+    <link rel="apple-touch-icon-precomposed" href="./logo.png">
+    <link rel="manifest" href="./manifest.json">
+    <meta name="theme-color" content="#050507">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="GYM WINCAT">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        studio: {
+                            950: '#050507',
+                            900: '#09090b',
+                            850: '#0d0d11',
+                            800: '#16161c',
+                            700: '#24242d',
+                        },
+                        ember: {
+                            500: '#ef4444',
+                            600: '#f97316',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #050507;
+            color: #f4f4f5;
+            -webkit-tap-highlight-color: transparent;
+            padding-bottom: 88px;
+            overflow-x: hidden;
+        }
+        ::-webkit-scrollbar { width: 3px; height: 3px; }
+        ::-webkit-scrollbar-track { background: #050507; }
+        ::-webkit-scrollbar-thumb { background: #27272a; border-radius: 4px; }
+
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        .studio-card {
+            background-color: #0d0d11;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .studio-glass {
+            background: rgba(5, 5, 7, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-color: rgba(255, 255, 255, 0.08);
+        }
+
+        /* Khung ảnh GIF cắt dọc đúng tỷ lệ 9:16 nằm bên trái */
+        .portrait-916-frame {
+            aspect-ratio: 9 / 16;
+            background: #ffffff;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Hiển thị trọn vẹn ảnh GIF giải phẫu động vừa khít khung không bị cắt tay/tạ */
+        .gif-anatomy-img {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background-color: #ffffff;
+            transform: scale(1);
+            transform-origin: center center;
+        }
+
+        /* Che logo góc của nguồn ảnh GIF */
+        .gif-watermark-mask {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 22%;
+            background: linear-gradient(to top, #ffffff 65%, rgba(255, 255, 255, 0) 100%);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        input[type="number"]::-webkit-inner-spin-button,
+        input[type="number"]::-webkit-outer-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="antialiased selection:bg-orange-500 selection:text-white">
+
+    <!-- HEADER GỌN NHẸ TỐI ƯU DI ĐỘNG -->
+    <header class="sticky top-0 z-40 studio-glass border-b px-3 py-2 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+            <img src="./logo.png" alt="GYM WINCAT Logo" class="w-9 h-9 rounded-xl object-cover shadow-lg shadow-orange-600/30 border border-orange-500/40 shrink-0">
+            <div>
+                <div class="flex items-center gap-1.5">
+                    <h1 class="font-extrabold text-sm tracking-tight text-white">GYM WINCAT</h1>
+                    <span class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30">9:16 • 2F</span>
+                </div>
+                <p class="text-[10px] text-zinc-400">Nam • 27T (22/5/99 ÂL) • 1m69 • 61kg</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-1.5">
+            <!-- Đồng hồ nghỉ giữa hiệp nổi -->
+            <button onclick="openTimerModal()" class="flex items-center gap-1.5 bg-gradient-to-r from-red-500/20 to-orange-500/20 hover:from-red-500/30 hover:to-orange-500/30 active:scale-95 transition px-2.5 py-1.5 rounded-full border border-orange-500/40 text-[11px] font-extrabold text-orange-400">
+                <i data-lucide="timer" class="w-3.5 h-3.5 text-red-400"></i>
+                <span id="header-timer-badge">Nghỉ 90s</span>
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-lg mx-auto px-2.5 pt-2.5 space-y-2.5">
+
+        <!-- ========================================================= -->
+        <!-- TAB 1: LỊCH TẬP 7 NGÀY & LỘ TRÌNH 6 THÁNG (SPLIT 9:16)    -->
+        <!-- ========================================================= -->
+        <section id="tab-workout" class="space-y-2.5">
+            <!-- Bộ chọn Lộ trình tập -->
+            <div class="studio-card rounded-2xl p-2 space-y-2 border border-orange-500/20">
+                <div class="flex items-center justify-between px-1">
+                    <span class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Chọn Lộ Trình Tập Luyện</span>
+                    <span id="active-program-badge" class="text-[9px] font-extrabold px-1.5 py-0.5 rounded bg-orange-500/15 text-orange-400 border border-orange-500/30">7 Ngày Recomp</span>
+                </div>
+                <div class="grid grid-cols-2 gap-1.5">
+                    <button onclick="switchWorkoutProgram('fitpro99')" id="prog-btn-fitpro99"
+                        class="py-2 px-2 rounded-xl border text-left transition active:scale-95 bg-gradient-to-r from-red-500/20 to-orange-500/20 border-orange-500 text-white">
+                        <div class="text-[11px] font-black leading-tight">GYM WINCAT Recomp</div>
+                        <div class="text-[9px] text-zinc-300 mt-0.5">Cá nhân • 7 ngày/tuần</div>
+                    </button>
+                    <button onclick="switchWorkoutProgram('6month')" id="prog-btn-6month"
+                        class="py-2 px-2 rounded-xl border text-left transition active:scale-95 bg-studio-950 border-white/10 text-zinc-400 hover:text-zinc-200">
+                        <div class="text-[11px] font-black leading-tight flex items-center gap-1">
+                            <span>Thể Hình 6 Tháng</span>
+                            <span class="text-[8px] px-1 py-0.5 rounded bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 font-extrabold">24 TUẦN</span>
+                        </div>
+                        <div class="text-[9px] text-zinc-400 mt-0.5">3 Giai đoạn • FitnessProgramer</div>
+                    </button>
+                </div>
+
+                <!-- Điều hướng Giai đoạn & Tuần cho lộ trình 6 Tháng -->
+                <div id="six-month-nav-box" class="hidden pt-2 border-t border-white/10 space-y-2">
+                    <div id="six-month-phase-tabs" class="grid grid-cols-3 gap-1"></div>
+                    <div id="six-month-phase-info" class="text-[10px] text-zinc-300 leading-relaxed bg-studio-950 rounded-xl px-2.5 py-2 border border-white/5"></div>
+                    <div id="six-month-week-tabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+
+                    <!-- Hướng dẫn nguyên tắc & dinh dưỡng 6 tháng (thu gọn) -->
+                    <div class="rounded-xl border border-emerald-500/20 overflow-hidden bg-studio-950/70">
+                        <button onclick="toggleSixMonthGuide()" class="w-full px-2.5 py-1.5 flex items-center justify-between text-left">
+                            <span class="text-[10px] font-extrabold text-emerald-400 flex items-center gap-1.5">
+                                <i data-lucide="book-open" class="w-3.5 h-3.5"></i> Nguyên tắc tăng tạ & Dinh dưỡng 6 Tháng
+                            </span>
+                            <i id="six-month-guide-chevron" data-lucide="chevron-down" class="w-3.5 h-3.5 text-zinc-400 transition-transform"></i>
+                        </button>
+                        <div id="six-month-guide-body" class="hidden px-2.5 pb-2.5 pt-1 border-t border-white/5 space-y-1.5 text-[10px] text-zinc-300 leading-relaxed">
+                            <p><strong class="text-orange-400">• Quy tắc tăng tạ (Progressive Overload):</strong> Thử 2 hiệp × 12 reps. Nếu nâng nhẹ nhàng cả 2 hiệp 12 reps thì tăng mức tạ; nếu vừa sức thì giữ nguyên.</p>
+                            <p><strong class="text-emerald-400">• Lộ trình 24 tuần:</strong> Tháng 1 (Tuần 1–2 máy toàn thân, Tuần 3–4 Upper/Lower) → 10 Tuần PPL (6 buổi/tuần) → 10 Tuần Split chuyên sâu (4 buổi/tuần).</p>
+                            <p><strong class="text-sky-400">• Dinh dưỡng & Macros:</strong> Thặng dư nhẹ 10–20% calo (tăng ~0.25–0.5% cân nặng/tuần) hoặc giữ cân siết mỡ; Đạm <strong>1.6–2.2g/kg</strong>, Tinh bột <strong>3–5g/kg</strong>, Béo tốt <strong>0.5–1.5g/kg</strong> (chia 3–6 bữa).</p>
+                            <p><strong class="text-purple-400">• Bổ sung tham khảo:</strong> Creatine Monohydrate 3–5g/ngày, Caffeine 5–6mg/kg (nếu cần), Beta-Alanine 3–5g/ngày, Citrulline Malate 8g/ngày.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Thanh chọn 7 thứ trong tuần -->
+            <div class="studio-card rounded-2xl p-2 space-y-2">
+                <div class="flex items-center justify-between px-1">
+                    <span id="week-schedule-label" class="text-[10px] font-bold uppercase tracking-wider text-zinc-400">Lịch Trong Tuần (Tan làm 17:30 → Tập 18:15)</span>
+                    <button onclick="resetDayChecks()" class="text-[10px] font-bold text-orange-400 hover:text-orange-300">Làm mới hôm nay</button>
+                </div>
+                <div id="week-day-selector" class="grid grid-cols-7 gap-1"></div>
+            </div>
+
+            <!-- Thanh nhảy nhanh bài tập trong ngày (Quick-Jump Pills) -->
+            <div id="quick-jump-wrapper" class="sticky top-[52px] z-30 studio-glass py-1.5 px-1 rounded-xl border border-white/10">
+                <div id="exercise-quick-pills" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar"></div>
+            </div>
+
+            <!-- Checklist Khởi động 5 phút mở khớp vai & Thu cằm gọn hàm -->
+            <div class="studio-card rounded-2xl overflow-hidden border border-orange-500/20">
+                <button onclick="toggleWarmupAccordion()" class="w-full px-3 py-2 flex items-center justify-between text-left bg-studio-900/70">
+                    <div class="flex items-center gap-2">
+                        <span class="w-5 h-5 rounded-md bg-orange-500/20 text-orange-400 flex items-center justify-center text-[10px] font-black">5p</span>
+                        <div>
+                            <div class="text-[11px] font-extrabold text-white">Khởi Động Khớp Vai & Thu Cằm Gọn Mặt</div>
+                            <div class="text-[9px] text-zinc-400">Bắt buộc trước khi đẩy tạ • Chống mỏi vai & sệ má</div>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-1.5">
+                        <span id="warmup-progress-pill" class="text-[10px] font-black px-2 py-0.5 rounded-full bg-orange-500/15 text-orange-400">0/3</span>
+                        <i id="warmup-chevron" data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 transition-transform"></i>
+                    </div>
+                </button>
+                <div id="warmup-checklist-body" class="hidden p-2.5 space-y-1.5 border-t border-white/5 bg-studio-950/60">
+                    <label class="flex items-center gap-2.5 p-2 rounded-xl bg-studio-900 border border-white/5 cursor-pointer">
+                        <input type="checkbox" onchange="saveWarmupState(0, this.checked)" class="w-4 h-4 accent-orange-500 rounded">
+                        <span class="text-[11px] text-zinc-200"><strong>Xoay khớp vai & Band Pull-Apart (2x15):</strong> Mở rộng lồng ngực, bôi trơn khớp vai hẹp.</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2 rounded-xl bg-studio-900 border border-white/5 cursor-pointer">
+                        <input type="checkbox" onchange="saveWarmupState(1, this.checked)" class="w-4 h-4 accent-orange-500 rounded">
+                        <span class="text-[11px] text-zinc-200"><strong>Thu cằm thẳng cổ — Chin Tucks (3x12):</strong> Kéo cằm về sau giữ 3s, làm săn cơ cổ & viền hàm.</span>
+                    </label>
+                    <label class="flex items-center gap-2.5 p-2 rounded-xl bg-studio-900 border border-white/5 cursor-pointer">
+                        <input type="checkbox" onchange="saveWarmupState(2, this.checked)" class="w-4 h-4 accent-orange-500 rounded">
+                        <span class="text-[11px] text-zinc-200"><strong>Khởi động 1 hiệp nhẹ 50% tạ:</strong> Làm nóng nhóm cơ chính của bài đầu tiên.</span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Thanh Điểm Danh Hôm Nay (Chỉ tính khi thực sự tick hiệp tập) -->
+            <div id="today-attendance-banner" class="studio-card rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border border-white/10"></div>
+
+            <!-- Banner Tiêu đề Buổi Tập Hôm Nay -->
+            <div class="studio-card rounded-2xl p-3 border-l-4 border-l-orange-500">
+                <span id="selected-day-tag" class="text-[9px] font-extrabold uppercase tracking-wider text-orange-400">THỨ 2 • 18:15 - 19:25</span>
+                <h2 id="selected-day-title" class="text-sm font-black text-white mt-0.5">Thân Trên A — Mở Rộng Vai Ngang & Ngực Trên</h2>
+                <p id="selected-day-desc" class="text-[11px] text-zinc-400 mt-0.5 leading-relaxed">Ưu tiên cô lập vai giữa để mở ngang khung vai chữ V.</p>
+            </div>
+
+            <!-- Danh sách Split-Card Bài Tập 9:16 -->
+            <div id="exercise-cards-container" class="space-y-2.5"></div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 2: DINH DƯỠNG "1 CHÉN GẠO / BỮA" & BỘ ĐẾM NƯỚC 2.8L   -->
+        <!-- ========================================================= -->
+        <section id="tab-nutrition" class="hidden space-y-2.5">
+            <!-- Bộ đếm nước uống 2.800ml thải muối gọn mặt -->
+            <div class="studio-card rounded-2xl p-3.5 space-y-2.5 border border-sky-500/25">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-sky-400">Thải Natri • Chống Sưng Mặt Sáng Mai</span>
+                        <h2 class="text-sm font-black text-white mt-0.5">Nước Uống Hôm Nay: <span id="water-ml-text" class="text-sky-400">0</span> / 2.800 ml</h2>
+                    </div>
+                    <button onclick="resetWaterIntake()" class="text-[10px] font-bold text-zinc-400 hover:text-white px-2 py-1 rounded-lg bg-studio-800">Đặt lại</button>
+                </div>
+                <div class="w-full h-2.5 bg-studio-950 rounded-full overflow-hidden border border-white/5">
+                    <div id="water-bar" class="h-full bg-gradient-to-r from-sky-500 to-cyan-400 transition-all duration-300" style="width: 0%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2">
+                    <button onclick="addWaterIntake(250)" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-extrabold text-sky-300 active:scale-95">+250 ml</button>
+                    <button onclick="addWaterIntake(500)" class="py-2 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-xs font-extrabold text-sky-300 active:scale-95">+500 ml</button>
+                    <button onclick="addWaterIntake(750)" class="py-2 rounded-xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/30 text-xs font-extrabold text-sky-300 active:scale-95">+750 ml</button>
+                </div>
+            </div>
+
+            <!-- Chiến lược 1 Chén Gạo / Bữa (2.200 kcal - 150g Protein) -->
+            <div class="studio-card rounded-2xl p-3.5 space-y-2.5">
+                <div>
+                    <span class="text-[9px] font-extrabold uppercase tracking-wider text-orange-400">Body Recomp • Chống Sụt Cân & Rút Mỡ Bụng</span>
+                    <h3 class="text-sm font-black text-white mt-0.5">Chiến Lược Chia Cơm Từ "1 Chén Gạo / Bữa"</h3>
+                    <p class="text-[11px] text-zinc-400 mt-0.5">Mục tiêu: <strong>2.200 kcal</strong> • <strong>150g Đạm</strong> • <strong>240g Tinh bột</strong> • <strong>55g Béo tốt</strong></p>
+                </div>
+
+                <div class="space-y-2 text-xs">
+                    <div class="p-2.5 rounded-xl bg-studio-950 border border-white/10 space-y-1">
+                        <div class="flex items-center justify-between font-extrabold text-orange-400">
+                            <span>07:15 — Bữa Sáng (Trước khi đi làm 07:45)</span>
+                            <span>~450 kcal</span>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed"><strong>3 quả trứng gà</strong> + <strong>1 quả chuối</strong> + 2 lát bánh mì đen (hoặc 1 củ khoai lang nhỏ) để nạp đạm & năng lượng đầu ngày.</p>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-studio-950 border border-white/10 space-y-1">
+                        <div class="flex items-center justify-between font-extrabold text-emerald-400">
+                            <span>12:00 — Bữa Trưa (Nấu 1 chén gạo → Ăn 2 bát)</span>
+                            <span>~700 kcal</span>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed"><strong>2 bát cơm trắng</strong> + <strong>200g ức gà / thịt thăn lợn / cá</strong> + 1 đĩa rau xanh luộc. Để dành lại 1 bát cơm cho bữa phụ chiều.</p>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-studio-950 border border-orange-500/30 space-y-1">
+                        <div class="flex items-center justify-between font-extrabold text-amber-400">
+                            <span>17:15 — Bữa Phụ Pre-Workout (Chống tụt cân)</span>
+                            <span>~300 kcal</span>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed"><strong>1 bát cơm còn lại</strong> (hoặc 1 quả chuối) trước khi rời chỗ làm lúc 17:30 để đủ sức đẩy tạ lúc 18:15.</p>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-studio-950 border border-purple-500/30 space-y-1">
+                        <div class="flex items-center justify-between font-extrabold text-purple-400">
+                            <span>19:35 — Ngay Sau Tập 30 Phút (Phục hồi cơ vai)</span>
+                            <span>~260 kcal</span>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed"><strong>1 muỗng Whey Protein</strong> pha nước lọc + <strong>2 quả trứng gà luộc</strong> (ngày tập vai/ngực thêm 1 quả chuối).</p>
+                    </div>
+
+                    <div class="p-2.5 rounded-xl bg-studio-950 border border-sky-500/30 space-y-1">
+                        <div class="flex items-center justify-between font-extrabold text-sky-400">
+                            <span>20:15 — Bữa Tối Sau Tập (Giảm cơm, ăn nhạt)</span>
+                            <span>~520 kcal</span>
+                        </div>
+                        <p class="text-zinc-300 leading-relaxed">Từ 1 chén gạo nấu mới, <strong>chỉ ăn 1 bát cơm</strong> + <strong>150g đạm nạc</strong> + thật nhiều rau giàu Kali (cải bó xôi, bông cải) và nêm nhạt để sáng dậy mặt không sưng.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 3: CHỈ SỐ VAI - BỤNG - CÂN NẶNG & LỘ TRÌNH MỨC TẠ     -->
+        <!-- ========================================================= -->
+        <section id="tab-progress" class="hidden space-y-2.5">
+            <!-- 3 Thẻ chỉ số hiện tại -->
+            <div class="grid grid-cols-3 gap-2">
+                <div class="studio-card rounded-2xl p-2.5 text-center">
+                    <div class="text-[9px] font-bold text-zinc-400 uppercase">Cân Nặng</div>
+                    <div id="stat-weight-val" class="text-base font-black text-white mt-0.5">61.0 kg</div>
+                    <div class="text-[9px] text-emerald-400 font-semibold">Giữ 61–62kg</div>
+                </div>
+                <div class="studio-card rounded-2xl p-2.5 text-center border border-orange-500/30">
+                    <div class="text-[9px] font-bold text-orange-400 uppercase">Vòng Vai</div>
+                    <div id="stat-shoulder-val" class="text-base font-black text-orange-400 mt-0.5">103 cm</div>
+                    <div class="text-[9px] text-zinc-400 font-semibold">Mục tiêu: 112</div>
+                </div>
+                <div class="studio-card rounded-2xl p-2.5 text-center border border-sky-500/30">
+                    <div class="text-[9px] font-bold text-sky-400 uppercase">Vòng Bụng</div>
+                    <div id="stat-waist-val" class="text-base font-black text-sky-400 mt-0.5">82 cm</div>
+                    <div class="text-[9px] text-zinc-400 font-semibold">Mục tiêu: 76</div>
+                </div>
+            </div>
+
+            <!-- Bảng Điểm Danh Hàng Ngày & Lịch Tháng -->
+            <div class="studio-card rounded-2xl p-3 space-y-2.5 border border-emerald-500/25">
+                <div class="flex items-center justify-between gap-2">
+                    <div>
+                        <span class="text-[9px] font-extrabold uppercase tracking-wider text-emerald-400">Điểm Danh Tự Động • Không Tập = Không Tính</span>
+                        <h3 class="text-xs font-extrabold text-white mt-0.5">Lịch Tập & Chuyên Cần Hàng Ngày</h3>
+                    </div>
+                    <div class="flex items-center gap-1">
+                        <button onclick="changeAttendanceMonth(-1)" class="w-6 h-6 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 flex items-center justify-center text-zinc-300 text-xs font-bold active:scale-90">‹</button>
+                        <span id="attendance-month-label" class="text-[10px] font-extrabold text-white min-w-[68px] text-center">12/2026</span>
+                        <button onclick="changeAttendanceMonth(1)" class="w-6 h-6 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 flex items-center justify-center text-zinc-300 text-xs font-bold active:scale-90">›</button>
+                    </div>
+                </div>
+
+                <!-- 4 ô thống kê chuyên cần -->
+                <div class="grid grid-cols-4 gap-1.5 text-center">
+                    <div class="bg-studio-950 rounded-xl p-1.5 border border-white/5">
+                        <div class="text-[8px] font-bold text-zinc-400 uppercase">Hôm nay</div>
+                        <div id="att-stat-today" class="text-[11px] font-black text-zinc-400 mt-0.5">Chưa tập</div>
+                    </div>
+                    <div class="bg-studio-950 rounded-xl p-1.5 border border-white/5">
+                        <div class="text-[8px] font-bold text-zinc-400 uppercase">Tháng này</div>
+                        <div id="att-stat-month" class="text-[11px] font-black text-emerald-400 mt-0.5">0 buổi</div>
+                    </div>
+                    <div class="bg-studio-950 rounded-xl p-1.5 border border-white/5">
+                        <div class="text-[8px] font-bold text-zinc-400 uppercase">Tổng cộng</div>
+                        <div id="att-stat-total" class="text-[11px] font-black text-white mt-0.5">0 buổi</div>
+                    </div>
+                    <div class="bg-studio-950 rounded-xl p-1.5 border border-white/5">
+                        <div class="text-[8px] font-bold text-zinc-400 uppercase">Chuỗi</div>
+                        <div id="att-stat-streak" class="text-[11px] font-black text-orange-400 mt-0.5">0 ngày</div>
+                    </div>
+                </div>
+
+                <!-- Lưới lịch tháng T2 -> CN -->
+                <div class="bg-studio-950 rounded-xl p-2 border border-white/5 space-y-1.5">
+                    <div class="grid grid-cols-7 gap-1 text-center text-[9px] font-bold text-zinc-500">
+                        <div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div>
+                    </div>
+                    <div id="attendance-calendar-grid" class="grid grid-cols-7 gap-1"></div>
+                    <div class="flex items-center justify-between pt-1 text-[9px] text-zinc-400 border-t border-white/5">
+                        <div class="flex items-center gap-2">
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-emerald-500 inline-block"></span> Đã tập</span>
+                            <span class="flex items-center gap-1"><span class="w-2 h-2 rounded-xs bg-studio-800 border border-white/10 inline-block"></span> Không tính</span>
+                        </div>
+                        <span class="text-orange-400 font-semibold">Chạm ngày để xem</span>
+                    </div>
+                </div>
+
+                <!-- Chi tiết ngày đang chọn & Lịch sử gần nhất -->
+                <div id="attendance-day-detail" class="bg-studio-950 rounded-xl px-2.5 py-2 border border-white/10 text-[10px] text-zinc-300"></div>
+                <div id="attendance-recent-list" class="space-y-1"></div>
+            </div>
+
+            <!-- Form cập nhật số đo hàng tuần -->
+            <div class="studio-card rounded-2xl p-3 space-y-2.5">
+                <h3 class="text-xs font-extrabold text-white">Cập Nhật Chỉ Số Cơ Thể (Đo Sáng Sớm Khi Đói)</h3>
+                <div class="grid grid-cols-3 gap-2">
+                    <div>
+                        <label class="text-[9px] font-bold text-zinc-400 block mb-1">Cân nặng (kg)</label>
+                        <input type="number" step="0.1" id="input-weight" placeholder="61.0" class="w-full bg-studio-950 border border-white/10 rounded-xl px-2.5 py-2 text-xs font-bold text-white text-center focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div>
+                        <label class="text-[9px] font-bold text-zinc-400 block mb-1">Vòng vai (cm)</label>
+                        <input type="number" step="0.5" id="input-shoulder" placeholder="103" class="w-full bg-studio-950 border border-white/10 rounded-xl px-2.5 py-2 text-xs font-bold text-white text-center focus:outline-none focus:border-orange-500">
+                    </div>
+                    <div>
+                        <label class="text-[9px] font-bold text-zinc-400 block mb-1">Vòng bụng (cm)</label>
+                        <input type="number" step="0.5" id="input-waist" placeholder="82" class="w-full bg-studio-950 border border-white/10 rounded-xl px-2.5 py-2 text-xs font-bold text-white text-center focus:outline-none focus:border-orange-500">
+                    </div>
+                </div>
+                <button onclick="saveBodyMeasurements()" class="w-full py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 text-white font-extrabold text-xs shadow-lg shadow-orange-600/20 active:scale-95 transition">
+                    Lưu Chỉ Số & Cập Nhật Biểu Đồ
+                </button>
+            </div>
+
+            <!-- Biểu đồ xu hướng Vai (Cam) & Bụng (Xanh) -->
+            <div class="studio-card rounded-2xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                    <h3 class="text-xs font-extrabold text-white">Biểu Đồ Tỷ Lệ Chữ V (Vai Tăng — Bụng Giảm)</h3>
+                    <div class="flex items-center gap-2 text-[9px] font-bold">
+                        <span class="text-orange-400">● Vai</span>
+                        <span class="text-sky-400">● Bụng</span>
+                    </div>
+                </div>
+                <div id="svg-trend-chart-box" class="bg-studio-950 rounded-xl p-2 border border-white/5"></div>
+            </div>
+
+            <!-- Tổng hợp Mức tạ hiện tại & Mục tiêu -->
+            <div class="studio-card rounded-2xl p-3 space-y-2">
+                <h3 id="weight-summary-title" class="text-xs font-extrabold text-white">Bảng Mức Tạ Khởi Điểm → Mục Tiêu 12 Tuần</h3>
+                <div id="weight-summary-table" class="space-y-1.5"></div>
+            </div>
+
+            <!-- Sao lưu, Khôi phục & Đặt lại dữ liệu -->
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="exportBackupJSON()" class="py-2.5 px-2 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[11px] font-bold text-zinc-200 active:scale-95 transition">
+                    Sao lưu JSON
+                </button>
+                <button onclick="triggerImportBackupJSON()" class="py-2.5 px-2 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/35 text-[11px] font-bold text-emerald-300 active:scale-95 transition">
+                    Khôi phục JSON
+                </button>
+                <button onclick="resetAllDataConfirm()" class="py-2.5 px-2 rounded-xl bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-[11px] font-bold text-red-400 active:scale-95 transition">
+                    Đặt lại
+                </button>
+                <input type="file" id="import-backup-input" accept=".json,application/json" onchange="importBackupJSON(event)" class="hidden">
+            </div>
+        </section>
+
+        <!-- ========================================================= -->
+        <!-- TAB 4: HLV CÁ NHÂN GEMINI AI (TRẢ LỜI TRỰC TIẾP TRONG APP)  -->
+        <!-- ========================================================= -->
+        <section id="tab-ai" class="hidden space-y-2.5">
+            <!-- Thanh trạng thái HLV AI trong app -->
+            <div class="studio-card rounded-2xl p-3 space-y-2 border border-orange-500/25">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2">
+                        <div class="w-7 h-7 rounded-lg bg-gradient-to-br from-red-500 to-orange-500 flex items-center justify-center text-white">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        </div>
+                        <div>
+                            <h2 class="font-extrabold text-xs text-white">HLV WinCat</h2>
+                            <p id="ai-status-text" class="text-[9px] text-emerald-400 font-semibold">Sẵn sàng trả lời ngay • Đồng bộ chỉ số Vai/Bụng/Tạ</p>
+                        </div>
+                    </div>
+                    <button onclick="toggleApiKeyBox()" class="px-2 py-1 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 text-[9px] font-bold text-zinc-400 hover:text-orange-400">
+                        Key AI (Tùy chọn)
+                    </button>
+                </div>
+
+                <!-- Form nhập Key thu gọn (Free Tier aistudio.google.com không cần thẻ) -->
+                <div id="ai-key-setup-box" class="hidden pt-2 border-t border-white/10 space-y-2">
+                    <p class="text-[10px] text-zinc-300 leading-relaxed">
+                        <strong>Mặc định app tự động phân tích & trả lời ngay trong khung chat</strong> mà không cần Key. Nếu muốn hỏi mở rộng không giới hạn chủ đề trên GitHub Pages, bạn có thể tạo Key <strong>Free Tier (miễn phí, không cần thẻ)</strong> tại <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener" class="text-orange-400 underline font-bold">aistudio.google.com</a> và dán vào đây:
+                    </p>
+                    <div class="flex gap-1.5">
+                        <input type="password" id="gemini-api-key-input" placeholder="Dán mã AIzaSy... (không bắt buộc)"
+                            class="flex-1 bg-studio-950 border border-white/15 rounded-xl px-2.5 py-2 text-xs text-white focus:outline-none focus:border-orange-500">
+                        <button onclick="saveGeminiApiKey()" class="px-3 py-2 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold text-xs shrink-0">
+                            Lưu
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Gợi ý hỏi nhanh 1 chạm theo bối cảnh phòng gym & ăn uống -->
+            <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+                <button onclick="askQuickPrompt('Kiểm tra lịch sử điểm danh và độ chuyên cần tập luyện của tôi!')"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-200 whitespace-nowrap shrink-0">
+                    📅 Kiểm tra điểm danh
+                </button>
+                <button onclick="askQuickPrompt('Hôm nay phòng tập đông máy quá, gợi ý giúp tôi bài tập thay thế tương đương cho buổi tập hôm nay!')"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-200 whitespace-nowrap shrink-0">
+                    🔄 Đổi bài khi đông máy
+                </button>
+                <button onclick="askQuickPrompt('Tối nay tôi lỡ ăn ngoài hơi mặn, làm sao để sáng mai mặt không bị tích nước và sưng má?')"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-200 whitespace-nowrap shrink-0">
+                    💧 Chống sưng mặt sáng mai
+                </button>
+                <button onclick="askQuickPrompt('Đánh giá tiến độ vai, bụng, cân nặng và mức tạ hiện tại của tôi trong app!')"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-200 whitespace-nowrap shrink-0">
+                    📊 Phân tích tiến độ của tôi
+                </button>
+                <button onclick="askQuickPrompt('Gợi ý thực đơn bữa tối sau tập từ 1 chén gạo nấu để đủ đạm mà không tích mỡ bụng.')"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-200 whitespace-nowrap shrink-0">
+                    🍚 Thực đơn 1 chén gạo
+                </button>
+                <button onclick="askQuickPrompt('Tôi cảm thấy hơi mỏi khớp vai trước khi tập bay vai ngang, cách sửa form thế nào?')"
+                    class="px-2.5 py-1.5 rounded-xl bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-200 whitespace-nowrap shrink-0">
+                    🩺 Sửa form đau vai
+                </button>
+            </div>
+
+            <!-- Khung hội thoại trực tiếp trong app -->
+            <div id="ai-chat-messages" class="studio-card rounded-2xl p-3 space-y-2.5 h-[48vh] overflow-y-auto">
+                <div class="bg-studio-950 border border-white/10 rounded-2xl rounded-tl-sm p-2.5 text-xs text-zinc-200 leading-relaxed space-y-1">
+                    <div class="text-[10px] font-extrabold text-orange-400 flex items-center gap-1">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i> HLV WinCat Đã Sẵn Sàng
+                    </div>
+                    <p>Chào bạn! Tôi đã đồng bộ toàn bộ hồ sơ <strong>Nam 27T • 1m69 • 61kg • Vai hẹp • Bụng mỡ • Mặt dễ tích nước</strong> cùng lịch làm việc <strong>07h45 – 17h30</strong> của bạn. Hãy bấm gợi ý bên trên hoặc đặt câu hỏi trực tiếp ngay tại đây!</p>
+                </div>
+            </div>
+
+            <!-- Ô nhập câu hỏi trực tiếp -->
+            <form onsubmit="handleSendAiChat(event)" class="flex items-center gap-1.5">
+                <input type="text" id="ai-user-input" placeholder="Hỏi trực tiếp HLV (VD: Đổi bài khi đông máy, cách gọn mặt...)"
+                    class="flex-1 bg-studio-850 border border-white/15 rounded-2xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-orange-500">
+                <button type="submit" id="ai-send-btn"
+                    class="p-2.5 rounded-2xl bg-gradient-to-r from-red-500 to-orange-500 text-white shadow-lg shadow-orange-600/20 active:scale-95 transition shrink-0">
+                    <i data-lucide="send" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- THANH ĐIỀU HƯỚNG DƯỚI CÙNG -->
+    <nav class="fixed bottom-0 left-0 right-0 z-40 studio-glass border-t px-2 py-2">
+        <div class="max-w-lg mx-auto grid grid-cols-4 gap-1">
+            <button onclick="switchMainTab('workout')" id="tab-btn-workout" class="flex flex-col items-center justify-center py-1.5 rounded-xl bg-orange-500/15 text-orange-400 transition">
+                <i data-lucide="dumbbell" class="w-4 h-4"></i>
+                <span class="text-[10px] font-bold mt-1">Lịch Tập</span>
+            </button>
+            <button onclick="switchMainTab('nutrition')" id="tab-btn-nutrition" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200 transition">
+                <i data-lucide="utensils" class="w-4 h-4"></i>
+                <span class="text-[10px] font-bold mt-1">1 Chén Gạo</span>
+            </button>
+            <button onclick="switchMainTab('progress')" id="tab-btn-progress" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200 transition">
+                <i data-lucide="activity" class="w-4 h-4"></i>
+                <span class="text-[10px] font-bold mt-1">Chỉ Số</span>
+            </button>
+            <button onclick="switchMainTab('ai')" id="tab-btn-ai" class="flex flex-col items-center justify-center py-1.5 rounded-xl text-zinc-400 hover:text-zinc-200 transition relative">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                <span class="text-[10px] font-bold mt-1">HLV WinCat</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- MODAL ĐỒNG HỒ NGHỈ GIỮA HIỆP -->
+    <div id="rest-timer-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-end sm:items-center justify-center p-4">
+        <div class="bg-studio-900 border border-white/15 w-full max-w-sm rounded-3xl p-5 space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="font-bold text-sm text-white flex items-center gap-2">
+                    <i data-lucide="timer" class="w-4 h-4 text-orange-400"></i> Đồng Hồ Nghỉ Giữa Hiệp
+                </h3>
+                <button onclick="closeTimerModal()" class="p-1.5 rounded-full bg-white/10 text-zinc-300 hover:text-white">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <div class="text-center py-4 bg-studio-950 rounded-2xl border border-white/10" id="timer-display-box">
+                <div id="timer-clock-text" class="text-5xl font-black tracking-wider text-orange-400 font-mono">01:30</div>
+                <p id="timer-sub-text" class="text-xs text-zinc-400 mt-1">Sẵn sàng đếm ngược</p>
+                <p id="timer-wakelock-status" class="text-[10px] text-zinc-500 mt-1">Đếm theo giờ thực • Không ngưng khi tắt màn</p>
+            </div>
+
+            <!-- Tùy chọn giữ sáng màn hình & bật thông báo hết giờ -->
+            <div class="space-y-1.5 bg-studio-950/70 border border-white/10 rounded-2xl p-2.5">
+                <label class="flex items-center justify-between gap-2 cursor-pointer">
+                    <div>
+                        <div class="text-[11px] font-bold text-zinc-200">Giữ sáng màn hình khi đang nghỉ</div>
+                        <div class="text-[9px] text-zinc-400">Mặc định tắt để tiết kiệm pin • Tắt màn vẫn đếm chuẩn giờ</div>
+                    </div>
+                    <input type="checkbox" id="toggle-wake-lock" onchange="toggleWakeLockPreference(this.checked)" class="w-4 h-4 accent-orange-500 rounded">
+                </label>
+                <div class="pt-1.5 border-t border-white/5 flex items-center justify-between gap-2">
+                    <span class="text-[10px] text-zinc-400">Âm báo, rung & thông báo:</span>
+                    <button id="btn-notify-perm" onclick="requestTimerNotificationPermission()"
+                        class="px-2.5 py-1 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 text-[10px] font-bold text-orange-400 active:scale-95">
+                        🔔 Bật thông báo
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2">
+                <button onclick="startRestCountdown(60)" class="py-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-white/10 text-xs font-bold text-white">
+                    60 giây<br><span class="text-[10px] font-normal text-zinc-400">Cô lập vai</span>
+                </button>
+                <button onclick="startRestCountdown(90)" class="py-2.5 rounded-xl bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-xs font-bold text-orange-400">
+                    90 giây<br><span class="text-[10px] font-normal text-orange-200/70">Tiêu chuẩn</span>
+                </button>
+                <button onclick="startRestCountdown(120)" class="py-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 border border-white/10 text-xs font-bold text-white">
+                    120 giây<br><span class="text-[10px] font-normal text-zinc-400">Bài nặng</span>
+                </button>
+            </div>
+
+            <div class="flex gap-2">
+                <button id="btn-timer-pause" onclick="toggleRestPause()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold text-xs">
+                    Tạm dừng
+                </button>
+                <button onclick="resetRestTimer()" class="flex-1 py-2.5 rounded-xl bg-studio-800 hover:bg-studio-700 text-zinc-200 font-bold text-xs">
+                    Đặt lại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL XÁC NHẬN ĐẶT LẠI DỮ LIỆU (KHÔNG DÙNG CONFIRM()) -->
+    <div id="confirm-reset-modal" class="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm hidden flex items-center justify-center p-4">
+        <div class="bg-studio-900 border border-white/15 w-full max-w-xs rounded-2xl p-4 space-y-3 shadow-2xl">
+            <h3 class="font-bold text-sm text-white">Đặt lại toàn bộ dữ liệu?</h3>
+            <p class="text-xs text-zinc-400">Toàn bộ lịch sử mức tạ, số đo vai/bụng và lượng nước uống sẽ được đưa về mặc định ban đầu.</p>
+            <div class="flex gap-2 pt-1">
+                <button onclick="closeResetConfirmModal()" class="flex-1 py-2 rounded-xl bg-studio-800 text-xs font-bold text-zinc-300">Hủy</button>
+                <button onclick="executeResetAllData()" class="flex-1 py-2 rounded-xl bg-red-600 text-xs font-bold text-white">Xác nhận xóa</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- TOAST THÔNG BÁO -->
+    <div id="toast-notification" class="fixed top-13 left-1/2 -translate-x-1/2 z-50 bg-gradient-to-r from-red-500 to-orange-500 text-white font-bold text-xs px-4 py-2 rounded-full shadow-xl opacity-0 pointer-events-none transition-opacity duration-300 flex items-center gap-1.5">
+        <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+        <span id="toast-text">Đã lưu tiến độ!</span>
+    </div>
+
+    <script src="./six_month_data.js"></script>
+    <script>
+        // =========================================================================
+        // 1. DỮ LIỆU LỊCH TẬP 7 NGÀY & KHO GIF GIẢI PHẪU (CHUẨN DÀN MÁY PHÒNG TẬP)
+        // =========================================================================
+        const STORAGE_KEY = "fitpro99_recomp_state_v5";
+        const EXERCISE_DB_BASE = "https://raw.githubusercontent.com/yuhonas/free-exercise-db/main/exercises";
+
+        const WEEKLY_SCHEDULE = [
+            {
+                shortDay: "T2",
+                fullDay: "Thứ 2",
+                tag: "THỨ 2 • 18:15 - 19:25 • LƯNG XÔ + TAY TRƯỚC",
+                title: "Lưng Xô Chữ V & Tay Trước",
+                desc: "Sử dụng dàn máy kéo xô & chèo lưng để mở rộng khung lưng trên, tạo hiệu ứng vai rộng.",
+                isRestDay: false,
+                exercises: [
+                    {
+                        id: "t2_lat_pulldown",
+                        name: "Kéo xô cáp rộng tay",
+                        enName: "Wide-Grip Lat Pulldown",
+                        muscleLabel: "Lưng xô trên (V-Taper)",
+                        tip: "Ưỡn nhẹ ngực, kéo thanh đòn về xương quai xanh, không ngả người quá sâu.",
+                        sets: 4, reps: "10-12", rest: 90,
+                        startWeight: 25, targetWeight: 50, stepWeight: 2.5, unit: "kg",
+                        startText: "25-35kg", targetText: "50kg",
+                        localGif: "./Lat-Pulldown.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif",
+                        dbFolder: "Wide-Grip_Lat_Pulldown",
+                        zoomScale: 1.45, defaultPos: "center 45%"
+                    },
+                    {
+                        id: "t2_seated_row",
+                        name: "Chèo lưng máy ngồi",
+                        enName: "Seated Machine Row",
+                        muscleLabel: "Lưng giữa • Độ dày lưng",
+                        tip: "Áp sát ngực vào đệm, kéo cùi chỏ về sau ép chặt hai bả vai.",
+                        sets: 4, reps: "10-12", rest: 90,
+                        startWeight: 25, targetWeight: 45, stepWeight: 2.5, unit: "kg",
+                        startText: "25-30kg", targetText: "45kg",
+                        localGif: "./Dumbbell-Row.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Cable-Row.gif",
+                        dbFolder: "Seated_Cable_Rows",
+                        zoomScale: 1.46, defaultPos: "center 48%"
+                    },
+                    {
+                        id: "t2_hammer_pulldown",
+                        name: "Máy kéo xô Hammer 2 tay",
+                        enName: "Lever Front Pulldown",
+                        muscleLabel: "Xô ngoài • Lưng trên",
+                        tip: "Kéo từng bên hoặc 2 tay cùng lúc, giữ 1s ở điểm thấp nhất.",
+                        sets: 3, reps: "10", rest: 90,
+                        startWeight: 25, targetWeight: 40, stepWeight: 2.5, unit: "kg/bên",
+                        startText: "25kg/bên", targetText: "40kg/bên",
+                        localGif: "./Pull-up.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Front-Pulldown.gif",
+                        dbFolder: "Underhand_Cable_Pulldowns",
+                        zoomScale: 1.45, defaultPos: "center 46%"
+                    },
+                    {
+                        id: "t2_preacher_curl",
+                        name: "Cuốn tay trước ghế dốc thanh đòn",
+                        enName: "Barbell Preacher Curl",
+                        muscleLabel: "Tay trước (Biceps)",
+                        tip: "Tỳ chặt bắp tay lên đệm dốc, hạ tạ chậm 2 giây không khóa khớp cùi chỏ.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 10, targetWeight: 22.5, stepWeight: 2.5, unit: "kg",
+                        startText: "10-15kg", targetText: "22.5kg",
+                        localGif: "./Dumbbell-Curl.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Z-Bar-Preacher-Curl.gif",
+                        dbFolder: "Preacher_Curl",
+                        zoomScale: 1.48, defaultPos: "center 50%"
+                    },
+                    {
+                        id: "t2_incline_curl",
+                        name: "Cuốn tạ đơn ngồi ghế nghiêng",
+                        enName: "Incline Dumbbell Curl",
+                        muscleLabel: "Đầu dài tay trước",
+                        tip: "Ngả ghế 45°, giữ cố định cùi chỏ hướng xuống sàn khi cuốn tạ.",
+                        sets: 3, reps: "12/tay", rest: 60,
+                        startWeight: 7.5, targetWeight: 14, stepWeight: 1, unit: "kg/tay",
+                        startText: "7.5-10kg/tay", targetText: "14kg/tay",
+                        localGif: "./Dumbbell-Curl.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Seated-Incline-Dumbbell-Curl.gif",
+                        dbFolder: "Incline_Dumbbell_Curl",
+                        zoomScale: 1.48, defaultPos: "center 50%"
+                    }
+                ]
+            },
+            {
+                shortDay: "T3",
+                fullDay: "Thứ 3",
+                tag: "THỨ 3 • 18:15 - 19:25 • NGỰC + TAY SAU",
+                title: "Ngực Dày Toàn Diện & Tay Sau",
+                desc: "Kết hợp thanh đòn, máy ép Pec Deck và tạ đơn để tạo khuôn ngực vuông vức, đầy đặn.",
+                isRestDay: false,
+                exercises: [
+                    {
+                        id: "t3_flat_bench",
+                        name: "Đẩy ngực ngang thanh đòn",
+                        enName: "Barbell Bench Press",
+                        muscleLabel: "Ngực giữa • Lực đẩy chính",
+                        tip: "Khép cùi chỏ góc 45°, hạ thanh đòn chạm nhẹ giữa ngực rồi đẩy dứt khoát.",
+                        sets: 4, reps: "8-10", rest: 90,
+                        startWeight: 5, targetWeight: 20, stepWeight: 2.5, unit: "kg/bên",
+                        startText: "5-10kg/bên", targetText: "20kg/bên",
+                        localGif: "./Barbell-Bench-Press.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Barbell-Bench-Press.gif",
+                        dbFolder: "Barbell_Bench_Press_-_Medium_Grip",
+                        zoomScale: 1.50, defaultPos: "center 52%"
+                    },
+                    {
+                        id: "t3_incline_barbell",
+                        name: "Đẩy ngực trên thanh đòn",
+                        enName: "Incline Barbell Bench Press",
+                        muscleLabel: "Ngực trên (Làm đầy cổ áo)",
+                        tip: "Hạ thanh đòn về phần ngực trên sát xương quai xanh.",
+                        sets: 3, reps: "10", rest: 90,
+                        startWeight: 5, targetWeight: 15, stepWeight: 2.5, unit: "kg/bên",
+                        startText: "5kg/bên", targetText: "15kg/bên",
+                        localGif: "./Incline-Barbell-Bench-Press.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Barbell-Bench-Press.gif",
+                        dbFolder: "Barbell_Incline_Bench_Press_-_Medium_Grip",
+                        zoomScale: 1.48, defaultPos: "center 52%"
+                    },
+                    {
+                        id: "t3_pec_fly",
+                        name: "Ép ngực máy Pec Deck",
+                        enName: "Pec Deck Fly",
+                        muscleLabel: "Rãnh ngực & Ngực trong",
+                        tip: "Giữ cùi chỏ hơi cong cố định, ép chặt 1 giây khi hai tay chạm gần nhau.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 25, targetWeight: 50, stepWeight: 2.5, unit: "kg",
+                        startText: "25-35kg", targetText: "50kg",
+                        localGif: "./Pec-Deck-Fly.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Pec-Deck-Fly.gif",
+                        dbFolder: "Butterfly",
+                        zoomScale: 1.46, defaultPos: "center 50%"
+                    },
+                    {
+                        id: "t3_incline_db",
+                        name: "Đẩy ngực trên tạ đơn",
+                        enName: "Incline Dumbbell Press",
+                        muscleLabel: "Ngực trên • Cân bằng 2 bên",
+                        tip: "Ghế dốc 30°, hạ tạ sâu kéo giãn ngực trên tối đa.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 7.5, targetWeight: 18, stepWeight: 1, unit: "kg/bên",
+                        startText: "7.5-10kg/bên", targetText: "18kg/bên",
+                        localGif: "./dumbbell-incline-chest-press-min.gif",
+                        gifUrl: "https://bizweb.dktcdn.net/100/011/344/files/dumbbell-incline-chest-press-min.gif?v=1679553788941",
+                        dbFolder: "Incline_Dumbbell_Press",
+                        zoomScale: 1.48, defaultPos: "center 52%"
+                    },
+                    {
+                        id: "t3_tricep_kickback",
+                        name: "Đá tay sau tạ đơn trên ghế",
+                        enName: "Dumbbell Tricep Kickback",
+                        muscleLabel: "Tay sau (Triceps)",
+                        tip: "Chống 1 tay lên ghế, giữ cố định bắp tay song song sàn và duỗi thẳng cẳng tay.",
+                        sets: 3, reps: "12/tay", rest: 60,
+                        startWeight: 7.5, targetWeight: 12, stepWeight: 1, unit: "kg/tay",
+                        startText: "7.5kg/tay", targetText: "12kg/tay",
+                        localGif: "./Dumbbell-Kickback.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Kickback.gif",
+                        dbFolder: "Tricep_Dumbbell_Kickback",
+                        zoomScale: 1.50, defaultPos: "center 52%"
+                    }
+                ]
+            },
+            {
+                shortDay: "T4",
+                fullDay: "Thứ 4",
+                tag: "THỨ 4 • NGHỈ TẬP TẠ • THU CẰM & THẢI MUỐI",
+                title: "Phục Hồi Cơ Bắp & Gọn Khuôn Mặt",
+                desc: "Giữ nhịp ăn đủ 4 bữa từ 1 chén gạo/bữa để không sụt cân, uống đủ 2.8L nước giảm tích nước vùng má.",
+                isRestDay: true,
+                restGuide: [
+                    "Không bỏ bữa: Ăn đủ Sáng (3 trứng + chuối), Trưa (2 bát cơm + 200g thịt), 17h15 (1 bát cơm), Tối (1 bát cơm + rau nhạt).",
+                    "Tập 3 hiệp Thu cằm (Chin Tucks x 15 lần) sau khi tan làm lúc 17h30 để làm săn cơ cổ và đường viền hàm.",
+                    "Uống đủ 2.800ml nước lọc để thận đào thải Natri thừa, giúp khuôn mặt thon gọn vào sáng Thứ 5."
+                ]
+            },
+            {
+                shortDay: "T5",
+                fullDay: "Thứ 5",
+                tag: "THỨ 5 • 18:15 - 19:25 • VAI RỘNG KHUNG + LƯNG PHỤ",
+                title: "Mở Rộng Vai Ngang, Vai Sau & Xô",
+                desc: "Buổi quan trọng nhất để khắc phục vai hẹp: tập trung đẩy vai máy, bay vai ngang và ép vai sau Pec Deck.",
+                isRestDay: false,
+                exercises: [
+                    {
+                        id: "t5_machine_shoulder",
+                        name: "Đẩy vai máy ngồi",
+                        enName: "Machine Shoulder Press",
+                        muscleLabel: "Toàn bộ khối cơ vai",
+                        tip: "Tựa sát lưng vào ghế, hạ tay cầm ngang tầm tai rồi đẩy thẳng lên.",
+                        sets: 4, reps: "10", rest: 90,
+                        startWeight: 15, targetWeight: 40, stepWeight: 2.5, unit: "kg",
+                        startText: "15-25kg", targetText: "40kg",
+                        localGif: "./Lever-Shoulder-Press.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lever-Shoulder-Press.gif",
+                        dbFolder: "Leverage_Shoulder_Press",
+                        zoomScale: 1.46, defaultPos: "center 48%"
+                    },
+                    {
+                        id: "t5_lateral_raise",
+                        name: "Bay vai ngang tạ đơn (Chủ lực)",
+                        enName: "Dumbbell Lateral Raise",
+                        muscleLabel: "Vai giữa (Mở ngang khung vai)",
+                        tip: "Hạ thấp cầu vai, đưa cùi chỏ sang ngang cao ngang vai, không văng lưng.",
+                        sets: 4, reps: "12-15", rest: 60,
+                        startWeight: 5, targetWeight: 10, stepWeight: 1, unit: "kg/bên",
+                        startText: "5-7.5kg/bên", targetText: "10kg/bên",
+                        localGif: "./Dumbbell-Lateral-Raise.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif",
+                        dbFolder: "Side_Lateral_Raise",
+                        zoomScale: 1.42, defaultPos: "center 46%"
+                    },
+                    {
+                        id: "t5_reverse_pec_deck",
+                        name: "Ép vai sau ngược máy Pec Deck",
+                        enName: "Reverse Pec Deck Fly",
+                        muscleLabel: "Vai sau (Mở rộng vai 3D)",
+                        tip: "Ngồi quay mặt vào đệm ngực máy Pec Deck, mở rộng hai tay ra sau ép vai sau.",
+                        sets: 3, reps: "12-15", rest: 60,
+                        startWeight: 15, targetWeight: 35, stepWeight: 2.5, unit: "kg",
+                        startText: "15-20kg", targetText: "35kg",
+                        localGif: "./Rear-Delt-Machine-Flys.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Rear-Delt-Machine-Flys.gif",
+                        dbFolder: "Reverse_Machine_Flyes",
+                        zoomScale: 1.46, defaultPos: "center 48%"
+                    },
+                    {
+                        id: "t5_lat_pulldown_sub",
+                        name: "Kéo xô cáp (Kích thích lưng phụ)",
+                        enName: "Lat Pulldown",
+                        muscleLabel: "Lưng xô (Tăng tần suất chữ V)",
+                        tip: "Tập kiểm soát chậm, cảm nhận cơ xô kéo dài hết cỡ khi thả thanh đòn lên.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 20, targetWeight: 35, stepWeight: 2.5, unit: "kg",
+                        startText: "20kg", targetText: "35kg",
+                        localGif: "./Lat-Pulldown.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif",
+                        dbFolder: "Wide-Grip_Lat_Pulldown",
+                        zoomScale: 1.45, defaultPos: "center 45%"
+                    }
+                ]
+            },
+            {
+                shortDay: "T6",
+                fullDay: "Thứ 6",
+                tag: "THỨ 6 • 18:15 - 19:25 • CHÂN ĐÙI + BẮP CHUỐI",
+                title: "Chân Đùi Săn Chắc & Đốt Mỡ Toàn Thân",
+                desc: "Kích thích nhóm cơ lớn nhất cơ thể giúp tăng trao đổi chất, đốt mỡ bụng nhanh hơn.",
+                isRestDay: false,
+                exercises: [
+                    {
+                        id: "t6_leg_ext",
+                        name: "Đá đùi trước máy",
+                        enName: "Leg Extension",
+                        muscleLabel: "Đùi trước (Quadriceps)",
+                        tip: "Giữ đỉnh 1 giây khi duỗi thẳng chân, hạ tạ có kiểm soát.",
+                        sets: 4, reps: "12", rest: 60,
+                        startWeight: 25, targetWeight: 55, stepWeight: 5, unit: "kg",
+                        startText: "25-35kg", targetText: "55kg",
+                        localGif: "./LEG-EXTENSION.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/LEG-EXTENSION.gif",
+                        dbFolder: "Leg_Extensions",
+                        zoomScale: 1.48, defaultPos: "center 50%"
+                    },
+                    {
+                        id: "t6_leg_curl",
+                        name: "Đá đùi sau nằm sấp",
+                        enName: "Lying Leg Curl",
+                        muscleLabel: "Đùi sau (Hamstrings)",
+                        tip: "Ép chặt hông xuống ghế đệm, cuốn gót chân chạm gần mông.",
+                        sets: 4, reps: "12", rest: 60,
+                        startWeight: 25, targetWeight: 50, stepWeight: 5, unit: "kg",
+                        startText: "25-35kg", targetText: "50kg",
+                        localGif: "./Leg-Curl.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Leg-Curl.gif",
+                        dbFolder: "Lying_Leg_Curls",
+                        zoomScale: 1.55, defaultPos: "center 55%"
+                    },
+                    {
+                        id: "t6_seated_calf",
+                        name: "Nhún bắp chuối ngồi máy",
+                        enName: "Seated Calf Raise",
+                        muscleLabel: "Bắp chuối (Calves)",
+                        tip: "Hạ gót chân sâu hết mức để giãn bắp chuối, sau đó nhón cao tối đa.",
+                        sets: 4, reps: "15", rest: 45,
+                        startWeight: 40, targetWeight: 75, stepWeight: 5, unit: "kg",
+                        startText: "40-50kg", targetText: "75kg",
+                        localGif: "./Lever-Seated-Calf-Raise.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/06/Lever-Seated-Calf-Raise.gif",
+                        dbFolder: "Seated_Calf_Raise",
+                        zoomScale: 1.48, defaultPos: "center 50%"
+                    },
+                    {
+                        id: "t6_db_squat",
+                        name: "Squat cầm 2 tạ đơn",
+                        enName: "Dumbbell Squat",
+                        muscleLabel: "Đùi • Mông • Core siết bụng",
+                        tip: "Giữ lưng thẳng, mở gối theo hướng mũi chân, hạ hông song song sàn.",
+                        sets: 3, reps: "12", rest: 90,
+                        startWeight: 12.5, targetWeight: 22, stepWeight: 1.5, unit: "kg/bên",
+                        startText: "12.5-15kg/bên", targetText: "22kg/bên",
+                        localGif: "./Dumbbell-Squat.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Squat.gif",
+                        dbFolder: "Dumbbell_Squat",
+                        zoomScale: 1.44, defaultPos: "center 50%"
+                    }
+                ]
+            },
+            {
+                shortDay: "T7",
+                fullDay: "Thứ 7",
+                tag: "THỨ 7 • NGHỈ TẠ • THẢI NƯỚC GỌN MẶT",
+                title: "Nghỉ Ngơi & Đổ Mồ Hôi Nhẹ",
+                desc: "Cho hệ thần kinh và khớp vai nghỉ ngơi hoàn toàn trước buổi Full Body Chủ Nhật.",
+                isRestDay: true,
+                restGuide: [
+                    "Đi bộ nhanh ngoài trời hoặc trên máy 20 phút nếu rảnh để đổ mồ hôi thải muối vùng mặt.",
+                    "Ăn đủ 150g Đạm (trứng, ức gà, thịt nạc) và duy trì 1 chén gạo/bữa để không sụt cân.",
+                    "Uống đủ 2.800ml nước lọc và ngủ sớm trước 23h00."
+                ]
+            },
+            {
+                shortDay: "CN",
+                fullDay: "Chủ Nhật",
+                tag: "CHỦ NHẬT • FULL BODY + BƠM VAI NGANG",
+                title: "Full Body Toàn Thân & Khắc Phục Vai Hẹp",
+                desc: "Kích thích lặp lại toàn bộ các nhóm cơ chính (Ngực, Xô, Vai, Chân) giúp tổng hợp protein tối đa.",
+                isRestDay: false,
+                exercises: [
+                    {
+                        id: "cn_incline_barbell",
+                        name: "Đẩy ngực trên thanh đòn",
+                        enName: "Incline Barbell Bench Press",
+                        muscleLabel: "Ngực trên",
+                        tip: "Tập nhịp vừa phải, tập trung cảm nhận cơ ngực trên bơm căng.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 2.5, targetWeight: 12.5, stepWeight: 2.5, unit: "kg/bên",
+                        startText: "2.5-5kg/bên", targetText: "12.5kg/bên",
+                        localGif: "./Incline-Barbell-Bench-Press.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Incline-Barbell-Bench-Press.gif",
+                        dbFolder: "Barbell_Incline_Bench_Press_-_Medium_Grip",
+                        zoomScale: 1.48, defaultPos: "center 52%"
+                    },
+                    {
+                        id: "cn_lat_pulldown",
+                        name: "Kéo xô cáp",
+                        enName: "Lat Pulldown",
+                        muscleLabel: "Lưng xô chữ V",
+                        tip: "Kéo thanh đòn chạm ngực trên, siết chặt lưng xô.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 20, targetWeight: 35, stepWeight: 2.5, unit: "kg",
+                        startText: "20kg", targetText: "35kg",
+                        localGif: "./Lat-Pulldown.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lat-Pulldown.gif",
+                        dbFolder: "Wide-Grip_Lat_Pulldown",
+                        zoomScale: 1.45, defaultPos: "center 45%"
+                    },
+                    {
+                        id: "cn_machine_shoulder",
+                        name: "Đẩy vai máy ngồi",
+                        enName: "Machine Shoulder Press",
+                        muscleLabel: "Cơ vai toàn diện",
+                        tip: "Đẩy mượt mà, không khóa cứng cùi chỏ ở điểm cao nhất.",
+                        sets: 3, reps: "12", rest: 60,
+                        startWeight: 15, targetWeight: 30, stepWeight: 2.5, unit: "kg",
+                        startText: "15kg", targetText: "30kg",
+                        localGif: "./Lever-Shoulder-Press.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Lever-Shoulder-Press.gif",
+                        dbFolder: "Leverage_Shoulder_Press",
+                        zoomScale: 1.46, defaultPos: "center 48%"
+                    },
+                    {
+                        id: "cn_lateral_raise",
+                        name: "Bay vai ngang tạ đơn (Lần 2/tuần)",
+                        enName: "Dumbbell Lateral Raise",
+                        muscleLabel: "Vai giữa (Mở ngang khung vai)",
+                        tip: "Bơm máu lần 2 trong tuần cho vai giữa để mở rộng khung vai nhanh nhất.",
+                        sets: 3, reps: "15", rest: 45,
+                        startWeight: 5, targetWeight: 9, stepWeight: 1, unit: "kg/bên",
+                        startText: "5kg/bên", targetText: "9kg/bên",
+                        localGif: "./Dumbbell-Lateral-Raise.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Lateral-Raise.gif",
+                        dbFolder: "Side_Lateral_Raise",
+                        zoomScale: 1.42, defaultPos: "center 46%"
+                    },
+                    {
+                        id: "cn_db_squat",
+                        name: "Squat cầm 2 tạ đơn",
+                        enName: "Dumbbell Squat",
+                        muscleLabel: "Chân đùi & Đốt mỡ bụng",
+                        tip: "Hít thở đều, siết chặt cơ bụng suốt 15 lần lặp.",
+                        sets: 3, reps: "15", rest: 60,
+                        startWeight: 12.5, targetWeight: 20, stepWeight: 1.5, unit: "kg/bên",
+                        startText: "12.5kg/bên", targetText: "20kg/bên",
+                        localGif: "./Dumbbell-Squat.gif",
+                        gifUrl: "https://fitnessprogramer.com/wp-content/uploads/2021/02/Dumbbell-Squat.gif",
+                        dbFolder: "Dumbbell_Squat",
+                        zoomScale: 1.44, defaultPos: "center 50%"
+                    }
+                ]
+            }
+        ];
+
+        // =========================================================================
+        // 2. QUẢN LÝ TRẠNG THÁI & LƯU TRỮ LOCALSTORAGE
+        // =========================================================================
+        const SIX_MONTH_LIST = (typeof SIX_MONTH_PROGRAM !== 'undefined' && Array.isArray(SIX_MONTH_PROGRAM)) ? SIX_MONTH_PROGRAM : [];
+
+        let appState = {
+            activeProgram: "fitpro99", // "fitpro99" | "6month"
+            selectedDay: 0,
+            sixMonthPhase: 0,
+            sixMonthWeek: 0,
+            sixMonthDay: 0,
+            warmupChecked: [false, false, false],
+            waterMl: 0,
+            waterDate: new Date().toDateString(),
+            exerciseLogs: {},
+            attendance: {},
+            measurements: {
+                weight: 61.0,
+                shoulder: 103,
+                waist: 82,
+                history: [
+                    { label: "Tuần 1", weight: 61.0, shoulder: 103, waist: 82 }
+                ]
+            }
+        };
+
+        function initExerciseLogList(days) {
+            if (!Array.isArray(days)) return;
+            days.forEach(day => {
+                if (!day.isRestDay && day.exercises) {
+                    day.exercises.forEach(ex => {
+                        if (!appState.exerciseLogs[ex.id]) {
+                            const defaultReps = ex.reps.split('-')[0].replace(/[^0-9]/g, '') || '10';
+                            appState.exerciseLogs[ex.id] = {
+                                sets: Array.from({ length: ex.sets }, () => ({
+                                    weight: ex.startWeight,
+                                    reps: defaultReps,
+                                    done: false
+                                }))
+                            };
+                        }
+                    });
+                }
+            });
+        }
+
+        function loadAppState() {
+            try {
+                const raw = localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const parsed = JSON.parse(raw);
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        attendance: parsed.attendance && typeof parsed.attendance === 'object' ? parsed.attendance : {},
+                        measurements: {
+                            ...appState.measurements,
+                            ...(parsed.measurements || {})
+                        }
+                    };
+                }
+            } catch (e) {
+                console.warn("Không đọc được localStorage:", e);
+            }
+
+            if (appState.activeProgram !== '6month') appState.activeProgram = 'fitpro99';
+            if (!SIX_MONTH_LIST.length) appState.activeProgram = 'fitpro99';
+            if (SIX_MONTH_LIST.length) {
+                appState.sixMonthPhase = Math.min(Math.max(0, appState.sixMonthPhase || 0), SIX_MONTH_LIST.length - 1);
+                const weeks = SIX_MONTH_LIST[appState.sixMonthPhase].weeks || [];
+                appState.sixMonthWeek = Math.min(Math.max(0, appState.sixMonthWeek || 0), Math.max(0, weeks.length - 1));
+                const days = weeks[appState.sixMonthWeek]?.days || [];
+                appState.sixMonthDay = Math.min(Math.max(0, appState.sixMonthDay || 0), Math.max(0, days.length - 1));
+            }
+            appState.selectedDay = Math.min(Math.max(0, appState.selectedDay || 0), WEEKLY_SCHEDULE.length - 1);
+
+            // Reset bộ đếm nước nếu sang ngày mới
+            const todayStr = new Date().toDateString();
+            if (appState.waterDate !== todayStr) {
+                appState.waterMl = 0;
+                appState.waterDate = todayStr;
+            }
+
+            // Khởi tạo log mặc định cho tất cả bài tập (cả FITPRO 99 và Thể Hình 6 Tháng)
+            initExerciseLogList(WEEKLY_SCHEDULE);
+            SIX_MONTH_LIST.forEach(phase => {
+                (phase.weeks || []).forEach(week => initExerciseLogList(week.days));
+            });
+
+            saveAppState();
+        }
+
+        function saveAppState() {
+            try {
+                localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+            } catch (e) {
+                console.warn("Không lưu được localStorage:", e);
+            }
+        }
+
+        function getActiveDays() {
+            if (appState.activeProgram === '6month' && SIX_MONTH_LIST.length) {
+                const phase = SIX_MONTH_LIST[appState.sixMonthPhase] || SIX_MONTH_LIST[0];
+                const week = (phase.weeks && phase.weeks[appState.sixMonthWeek]) || phase.weeks[0];
+                return week ? week.days : WEEKLY_SCHEDULE;
+            }
+            return WEEKLY_SCHEDULE;
+        }
+
+        function getActiveDayIndex() {
+            const days = getActiveDays();
+            const rawIdx = appState.activeProgram === '6month' ? appState.sixMonthDay : appState.selectedDay;
+            return Math.min(Math.max(0, rawIdx || 0), Math.max(0, days.length - 1));
+        }
+
+        function getCurrentDayObj() {
+            const days = getActiveDays();
+            return days[getActiveDayIndex()] || WEEKLY_SCHEDULE[0];
+        }
+
+        // =========================================================================
+        // 3. CHUYỂN LỘ TRÌNH & ĐIỀU HƯỚNG 7 NGÀY / GIAI ĐOẠN / TUẦN
+        // =========================================================================
+        let isSixMonthGuideOpen = false;
+        function toggleSixMonthGuide() {
+            isSixMonthGuideOpen = !isSixMonthGuideOpen;
+            const body = document.getElementById('six-month-guide-body');
+            const chevron = document.getElementById('six-month-guide-chevron');
+            if (!body || !chevron) return;
+            if (isSixMonthGuideOpen) {
+                body.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                body.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function switchWorkoutProgram(prog) {
+            if (prog === '6month' && !SIX_MONTH_LIST.length) {
+                showToast("Không tìm thấy dữ liệu Chương trình 6 Tháng");
+                return;
+            }
+            appState.activeProgram = prog;
+            saveAppState();
+            renderProgramSwitcherUI();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderExerciseCards();
+            showToast(prog === '6month' ? "Đã chuyển sang Thể Hình 6 Tháng!" : "Đã chuyển sang GYM WINCAT Recomp!");
+        }
+
+        function selectSixMonthPhase(phaseIdx) {
+            appState.sixMonthPhase = phaseIdx;
+            appState.sixMonthWeek = 0;
+            appState.sixMonthDay = 0;
+            saveAppState();
+            renderProgramSwitcherUI();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderExerciseCards();
+        }
+
+        function selectSixMonthWeek(weekIdx) {
+            appState.sixMonthWeek = weekIdx;
+            appState.sixMonthDay = 0;
+            saveAppState();
+            renderProgramSwitcherUI();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderExerciseCards();
+        }
+
+        function renderProgramSwitcherUI() {
+            const isSixMonth = appState.activeProgram === '6month' && SIX_MONTH_LIST.length > 0;
+            const btnFit = document.getElementById('prog-btn-fitpro99');
+            const btnSix = document.getElementById('prog-btn-6month');
+            const navBox = document.getElementById('six-month-nav-box');
+            const badge = document.getElementById('active-program-badge');
+            const weekLabel = document.getElementById('week-schedule-label');
+
+            if (btnFit && btnSix) {
+                const activeCls = "py-2 px-2 rounded-xl border text-left transition active:scale-95 bg-gradient-to-r from-red-500/20 to-orange-500/20 border-orange-500 text-white";
+                const idleCls = "py-2 px-2 rounded-xl border text-left transition active:scale-95 bg-studio-950 border-white/10 text-zinc-400 hover:text-zinc-200";
+                btnFit.className = isSixMonth ? idleCls : activeCls;
+                btnSix.className = isSixMonth ? activeCls : idleCls;
+            }
+
+            if (navBox) {
+                navBox.classList.toggle('hidden', !isSixMonth);
+            }
+
+            if (!isSixMonth) {
+                if (badge) badge.innerText = "7 Ngày Recomp";
+                if (weekLabel) weekLabel.innerText = "Lịch Trong Tuần (Tan làm 17:30 → Tập 18:15)";
+                return;
+            }
+
+            const phase = SIX_MONTH_LIST[appState.sixMonthPhase] || SIX_MONTH_LIST[0];
+            const week = (phase.weeks && phase.weeks[appState.sixMonthWeek]) || phase.weeks[0];
+
+            if (badge) badge.innerText = `${phase.shortTitle} • ${week.shortTitle}`;
+            if (weekLabel) weekLabel.innerText = week.title;
+
+            const phaseTabs = document.getElementById('six-month-phase-tabs');
+            if (phaseTabs) {
+                phaseTabs.innerHTML = SIX_MONTH_LIST.map((p, idx) => {
+                    const active = idx === appState.sixMonthPhase;
+                    return `
+                        <button onclick="selectSixMonthPhase(${idx})"
+                            class="py-1.5 px-1.5 rounded-xl border text-[10px] font-extrabold transition active:scale-95 truncate ${
+                                active
+                                ? 'bg-orange-500/20 border-orange-500 text-orange-300'
+                                : 'bg-studio-950 border-white/10 text-zinc-400 hover:text-zinc-200'
+                            }">
+                            ${p.shortTitle}
+                        </button>
+                    `;
+                }).join('');
+            }
+
+            const phaseInfo = document.getElementById('six-month-phase-info');
+            if (phaseInfo) {
+                phaseInfo.innerHTML = `<div class="font-extrabold text-white text-[11px]">${phase.title}</div><div class="text-zinc-400 mt-0.5">${phase.subtitle}</div>`;
+            }
+
+            const weekTabs = document.getElementById('six-month-week-tabs');
+            if (weekTabs) {
+                if (phase.weeks.length <= 1) {
+                    weekTabs.classList.add('hidden');
+                } else {
+                    weekTabs.classList.remove('hidden');
+                    weekTabs.innerHTML = phase.weeks.map((w, idx) => {
+                        const active = idx === appState.sixMonthWeek;
+                        return `
+                            <button onclick="selectSixMonthWeek(${idx})"
+                                class="px-2.5 py-1 rounded-lg border text-[10px] font-bold whitespace-nowrap shrink-0 transition active:scale-95 ${
+                                    active
+                                    ? 'bg-emerald-500/20 border-emerald-500/50 text-emerald-300'
+                                    : 'bg-studio-950 border-white/10 text-zinc-400 hover:text-zinc-200'
+                                }">
+                                ${w.shortTitle}
+                            </button>
+                        `;
+                    }).join('');
+                }
+            }
+            lucide.createIcons();
+        }
+
+        function renderWeekDaySelector() {
+            const container = document.getElementById('week-day-selector');
+            if (!container) return;
+
+            const days = getActiveDays();
+            const activeDayIdx = getActiveDayIndex();
+
+            container.innerHTML = days.map((day, idx) => {
+                const isSelected = idx === activeDayIdx;
+                let completedCount = 0;
+                let totalCount = 0;
+                if (!day.isRestDay && day.exercises) {
+                    day.exercises.forEach(ex => {
+                        const log = appState.exerciseLogs[ex.id];
+                        if (log) {
+                            totalCount += log.sets.length;
+                            completedCount += log.sets.filter(s => s.done).length;
+                        }
+                    });
+                }
+                const isDayDone = totalCount > 0 && completedCount === totalCount;
+
+                return `
+                    <button onclick="selectWorkoutDay(${idx})"
+                        class="py-1.5 px-1 rounded-xl border text-center transition active:scale-95 flex flex-col items-center justify-center ${
+                            isSelected
+                            ? 'bg-gradient-to-b from-red-500/25 to-orange-500/25 border-orange-500 text-white shadow-sm shadow-orange-500/20'
+                            : 'bg-studio-950 border-white/5 text-zinc-400 hover:text-zinc-200'
+                        }">
+                        <span class="text-[11px] font-black">${day.shortDay}</span>
+                        <span class="mt-0.5 w-1.5 h-1.5 rounded-full ${
+                            day.isRestDay
+                            ? 'bg-zinc-600'
+                            : (isDayDone ? 'bg-emerald-400' : (isSelected ? 'bg-orange-400' : 'bg-zinc-700'))
+                        }"></span>
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function selectWorkoutDay(dayIdx) {
+            if (appState.activeProgram === '6month') {
+                appState.sixMonthDay = dayIdx;
+            } else {
+                appState.selectedDay = dayIdx;
+            }
+            saveAppState();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderExerciseCards();
+        }
+
+        function renderQuickJumpPills() {
+            const wrapper = document.getElementById('quick-jump-wrapper');
+            const container = document.getElementById('exercise-quick-pills');
+            if (!wrapper || !container) return;
+
+            const dayObj = getCurrentDayObj();
+            if (dayObj.isRestDay || !dayObj.exercises) {
+                wrapper.classList.add('hidden');
+                return;
+            }
+            wrapper.classList.remove('hidden');
+
+            container.innerHTML = dayObj.exercises.map((ex, idx) => {
+                const log = appState.exerciseLogs[ex.id];
+                const allDone = log && log.sets.every(s => s.done);
+                return `
+                    <button onclick="jumpToExerciseCard('${ex.id}')"
+                        class="px-2.5 py-1 rounded-lg text-[10px] font-bold whitespace-nowrap shrink-0 border transition active:scale-95 ${
+                            allDone
+                            ? 'bg-emerald-500/15 border-emerald-500/40 text-emerald-300'
+                            : 'bg-studio-900 border-white/10 text-zinc-300 hover:border-orange-500/40'
+                        }">
+                        ${allDone ? '✓ ' : `${idx + 1}. `}${ex.name.split('(')[0].trim()}
+                    </button>
+                `;
+            }).join('');
+        }
+
+        function jumpToExerciseCard(exId) {
+            const el = document.getElementById(`card-${exId}`);
+            if (!el) return;
+            const yOffset = -105;
+            const y = el.getBoundingClientRect().top + window.pageYOffset + yOffset;
+            window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+
+        // =========================================================================
+        // 4. XỬ LÝ ẢNH GIF GIẢI PHẪU ĐỘNG (100% GIF SẠCH TỪ THƯ MỤC ./gifs/)
+        // =========================================================================
+        function handleAnatomyGifError(imgEl, remoteUrl, dbFolder) {
+            const step = parseInt(imgEl.dataset.fallbackStep || "0", 10);
+            if (step === 0 && remoteUrl) {
+                imgEl.dataset.fallbackStep = "1";
+                imgEl.src = remoteUrl;
+                return;
+            }
+            if (step <= 1 && dbFolder && dbFolder !== 'undefined') {
+                imgEl.dataset.fallbackStep = "2";
+                imgEl.src = `${EXERCISE_DB_BASE}/${dbFolder}/0.jpg`;
+                return;
+            }
+            imgEl.onerror = null;
+            imgEl.src = `https://placehold.co/360x640/ffffff/ef4444?text=GYM+WINCAT%0AGIF+Dang+Tai`;
+        }
+
+        // =========================================================================
+        // 5. RENDER SPLIT-CARD: TRÁI 42% (GIF GIẢI PHẪU 9:16) | PHẢI 58% (THÔNG TIN + HIỆP/KG/REPS)
+        // =========================================================================
+        function renderExerciseCards() {
+            const dayObj = getCurrentDayObj();
+            document.getElementById('selected-day-tag').innerText = dayObj.tag;
+            document.getElementById('selected-day-title').innerText = dayObj.title;
+            document.getElementById('selected-day-desc').innerText = dayObj.desc;
+
+            const container = document.getElementById('exercise-cards-container');
+
+            if (dayObj.isRestDay) {
+                container.innerHTML = `
+                    <div class="studio-card rounded-2xl p-4 space-y-3 border border-emerald-500/25">
+                        <div class="flex items-center gap-2 text-emerald-400 font-extrabold text-xs sm:text-sm">
+                            <i data-lucide="sparkles" class="w-4 h-4"></i> Hướng Dẫn Ngày Nghỉ & Phục Hồi
+                        </div>
+                        <ul class="space-y-2 text-xs text-zinc-300 leading-relaxed">
+                            ${dayObj.restGuide.map(item => `
+                                <li class="flex items-start gap-2 bg-studio-950 p-2.5 rounded-xl border border-white/5">
+                                    <i data-lucide="check-circle" class="w-4 h-4 text-emerald-400 shrink-0 mt-0.5"></i>
+                                    <span>${item}</span>
+                                </li>
+                            `).join('')}
+                        </ul>
+                    </div>
+                `;
+                lucide.createIcons();
+                return;
+            }
+
+            container.innerHTML = dayObj.exercises.map((ex, idx) => {
+                const log = appState.exerciseLogs[ex.id];
+                const doneSets = log.sets.filter(s => s.done).length;
+                const isBodyweight = !ex.targetWeight || ex.targetWeight <= 0;
+
+                // Tính % tiến độ mức tạ mục tiêu (hoặc tiến độ hoàn thành hiệp với bài bodyweight)
+                const maxEnteredWeight = Math.max(
+                    ex.startWeight,
+                    ...log.sets.map(s => parseFloat(s.weight) || 0)
+                );
+                let progressPct = 15;
+                if (isBodyweight) {
+                    progressPct = ex.sets > 0 ? Math.max(15, Math.round((doneSets / ex.sets) * 100)) : 100;
+                } else if (ex.targetWeight > ex.startWeight) {
+                    progressPct = Math.min(100, Math.max(15, Math.round(((maxEnteredWeight - ex.startWeight) / (ex.targetWeight - ex.startWeight)) * 100)));
+                } else {
+                    progressPct = maxEnteredWeight >= ex.targetWeight ? 100 : 50;
+                }
+
+                // Danh sách từng hiệp nằm gọn bên cột phải
+                const setsHtml = log.sets.map((sObj, sIdx) => `
+                    <div class="grid grid-cols-12 gap-1 items-center py-1 px-1.5 rounded-lg ${sObj.done ? 'bg-emerald-500/15 border border-emerald-500/40' : 'bg-studio-950 border border-white/5'} transition">
+                        <div class="col-span-2 text-[10px] font-extrabold ${sObj.done ? 'text-emerald-400' : 'text-zinc-400'}">H${sIdx + 1}</div>
+                        <div class="col-span-4">
+                            <input type="number" step="0.25" value="${sObj.weight}" placeholder="${ex.startWeight}"
+                                onchange="updateSetInput('${ex.id}', ${sIdx}, 'weight', this.value)"
+                                class="w-full bg-studio-800 border border-white/10 rounded py-1 px-1 text-center text-[11px] font-black text-white focus:outline-none focus:border-orange-500">
+                        </div>
+                        <div class="col-span-4">
+                            <input type="number" value="${sObj.reps}" placeholder="${ex.reps.split('-')[0].replace(/[^0-9]/g, '') || '10'}"
+                                onchange="updateSetInput('${ex.id}', ${sIdx}, 'reps', this.value)"
+                                class="w-full bg-studio-800 border border-white/10 rounded py-1 px-1 text-center text-[11px] font-black text-white focus:outline-none focus:border-orange-500">
+                        </div>
+                        <div class="col-span-2 flex justify-end">
+                            <button onclick="toggleSetComplete('${ex.id}', ${sIdx}, ${ex.rest})"
+                                class="w-6 h-6 rounded-md flex items-center justify-center transition active:scale-90 ${
+                                    sObj.done
+                                    ? 'bg-emerald-500 text-black shadow-sm shadow-emerald-500/40'
+                                    : 'bg-studio-800 text-zinc-400 border border-white/10 hover:border-white/30'
+                                }">
+                                <i data-lucide="check" class="w-3.5 h-3.5 stroke-[3]"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+
+                const setsSummaryText = ex.setsText ? `${ex.setsText} × ${ex.reps}` : `${ex.sets} hiệp × ${ex.reps}`;
+                const restBtnText = ex.restText && ex.restText === 'Khởi động' ? 'Khởi động' : `Nghỉ ${ex.restText || (ex.rest + 's')}`;
+
+                return `
+                    <article id="card-${ex.id}" class="studio-card rounded-2xl overflow-hidden shadow-xl border border-white/10 flex flex-row items-stretch">
+                        
+                        <!-- CỘT TRÁI (42% CHIỀU NGANG): KHUNG GIF GIẢI PHẪU ĐỘNG 9:16 -->
+                        <div class="w-[42%] shrink-0 bg-white border-r border-white/10 flex flex-col">
+                            <div class="portrait-916-frame w-full flex-1">
+                                <img src="${ex.localGif || ex.gifUrl}"
+                                    alt="${ex.name}"
+                                    loading="lazy"
+                                    onerror="handleAnatomyGifError(this, '${ex.gifUrl}', '${ex.dbFolder || ''}')"
+                                    class="gif-anatomy-img" />
+                                <div class="absolute bottom-1.5 inset-x-1.5 z-10 flex justify-center">
+                                    <span class="px-2 py-0.5 rounded-full bg-black/75 text-white text-[8px] font-bold tracking-tight backdrop-blur-xs">
+                                        ${ex.muscleLabel}
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- CỘT PHẢI (58% CHIỀU NGANG): TOÀN BỘ THÔNG TIN BÀI TẬP TỪ TRÊN XUỐNG DƯỚI -->
+                        <div class="w-[58%] p-2.5 flex flex-col justify-between space-y-2 bg-studio-850">
+                            
+                            <!-- 1. Tên bài tập tiếng Việt + tiếng Anh + Badge nhóm cơ -->
+                            <div class="space-y-1">
+                                <div class="flex items-center justify-between gap-1">
+                                    <span class="text-[8px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-red-500/15 text-orange-400 border border-orange-500/30 truncate">
+                                        ${ex.muscleLabel}
+                                    </span>
+                                    <span class="text-[9px] font-black text-zinc-500 shrink-0">#${idx + 1}</span>
+                                </div>
+                                <h3 class="font-extrabold text-xs text-white leading-snug">${ex.name}</h3>
+                                <p class="text-[9px] font-medium text-zinc-400 truncate">${ex.enName} • <span class="text-orange-300 font-bold">${setsSummaryText}</span></p>
+                                <p class="text-[9px] text-zinc-400/90 leading-tight line-clamp-2">${ex.tip}</p>
+                            </div>
+
+                            <!-- 2. Mức tạ khởi điểm & Mục tiêu kèm thanh tiến độ % nhỏ gọn -->
+                            <div class="bg-studio-950 border border-white/10 rounded-xl p-1.5 space-y-1">
+                                <div class="flex items-center justify-between text-[9px]">
+                                    <span class="text-zinc-400">Đầu: <strong class="text-zinc-200">${ex.startText}</strong></span>
+                                    <span class="text-orange-400 font-extrabold">Mục tiêu: ${ex.targetText}</span>
+                                </div>
+                                <div class="w-full h-1.5 bg-studio-800 rounded-full overflow-hidden">
+                                    <div class="h-full bg-gradient-to-r from-red-500 via-orange-500 to-emerald-400 transition-all duration-300" style="width: ${progressPct}%"></div>
+                                </div>
+                                <div class="flex items-center justify-between text-[8px]">
+                                    <span class="font-bold ${doneSets === ex.sets ? 'text-emerald-400' : 'text-zinc-400'}">
+                                        Hoàn thành ${doneSets}/${ex.sets} hiệp
+                                    </span>
+                                    <span class="font-mono font-bold text-orange-300">${progressPct}%</span>
+                                </div>
+                            </div>
+
+                            <!-- 3. Bảng nhập trực tiếp từng Hiệp (Set 1, 2, 3, 4): Kg, Reps, Tick -->
+                            <div class="space-y-1 flex-1">
+                                <div class="grid grid-cols-12 gap-1 px-1 text-[8px] font-bold text-zinc-500 uppercase">
+                                    <div class="col-span-2">Set</div>
+                                    <div class="col-span-4 text-center">${ex.unit}</div>
+                                    <div class="col-span-4 text-center">Reps</div>
+                                    <div class="col-span-2 text-right">✓</div>
+                                </div>
+                                ${setsHtml}
+                            </div>
+
+                            <!-- 4. Thanh công cụ dưới cùng bên phải: chỉnh nhanh tạ & bấm nghỉ -->
+                            <div class="flex items-center gap-1 pt-0.5">
+                                ${ex.stepWeight > 0 ? `
+                                    <button onclick="adjustAllSetsWeight('${ex.id}', -${ex.stepWeight})"
+                                        class="px-2 py-1.5 rounded-lg bg-studio-900 hover:bg-studio-800 border border-white/10 text-[9px] font-extrabold text-zinc-300 active:scale-90 shrink-0" title="Giảm mức tạ">
+                                        -${ex.stepWeight}
+                                    </button>
+                                    <button onclick="adjustAllSetsWeight('${ex.id}', ${ex.stepWeight})"
+                                        class="px-2 py-1.5 rounded-lg bg-orange-500/20 hover:bg-orange-500/30 border border-orange-500/40 text-[9px] font-extrabold text-orange-400 active:scale-90 shrink-0" title="Tăng mức tạ">
+                                        +${ex.stepWeight}
+                                    </button>
+                                ` : `
+                                    <span class="px-2 py-1.5 rounded-lg bg-studio-900 border border-white/10 text-[9px] font-bold text-zinc-400 shrink-0">
+                                        ${ex.unit}
+                                    </span>
+                                `}
+                                <button onclick="openTimerModal(); startRestCountdown(${ex.rest});"
+                                    class="flex-1 py-1.5 px-1.5 rounded-lg bg-studio-900 hover:bg-studio-800 border border-white/10 text-[9px] font-bold text-zinc-200 flex items-center justify-center gap-1 active:scale-95 transition truncate">
+                                    <i data-lucide="timer" class="w-3 h-3 text-orange-400 shrink-0"></i>
+                                    <span class="truncate">${restBtnText}</span>
+                                </button>
+                            </div>
+
+                        </div>
+
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        function adjustAllSetsWeight(exId, delta) {
+            const log = appState.exerciseLogs[exId];
+            if (!log) return;
+            log.sets.forEach(s => {
+                const cur = parseFloat(s.weight) || 0;
+                const next = Math.max(0, Math.round((cur + delta) * 100) / 100);
+                s.weight = next;
+            });
+            saveAppState();
+            renderExerciseCards();
+            showToast(`Đã chỉnh tạ ${delta > 0 ? '+' + delta : delta} kg`);
+        }
+
+        function updateSetInput(exId, setIdx, field, val) {
+            appState.exerciseLogs[exId].sets[setIdx][field] = val;
+            saveAppState();
+            if (field === 'weight') {
+                renderExerciseCards();
+            }
+        }
+
+        function toggleSetComplete(exId, setIdx, restSec) {
+            const cur = appState.exerciseLogs[exId].sets[setIdx].done;
+            const nextDone = !cur;
+            appState.exerciseLogs[exId].sets[setIdx].done = nextDone;
+            recordTodaySetAttendance(exId, setIdx, nextDone);
+            saveAppState();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderTodayAttendanceBanner();
+            renderExerciseCards();
+
+            if (nextDone) {
+                openTimerModal();
+                startRestCountdown(restSec || 90);
+            }
+        }
+
+        function resetDayChecks() {
+            const dayObj = getCurrentDayObj();
+            if (!dayObj || !dayObj.exercises) return;
+            dayObj.exercises.forEach(ex => {
+                appState.exerciseLogs[ex.id].sets.forEach((s, sIdx) => {
+                    s.done = false;
+                    recordTodaySetAttendance(ex.id, sIdx, false);
+                });
+            });
+            saveAppState();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderTodayAttendanceBanner();
+            renderExerciseCards();
+            showToast("Đã làm mới trạng thái buổi tập!");
+        }
+
+        // =========================================================================
+        // 6. CHECKLIST KHỞI ĐỘNG 5 PHÚT (THU GỌN / MỞ RỘNG)
+        // =========================================================================
+        let isWarmupOpen = false;
+        function toggleWarmupAccordion() {
+            isWarmupOpen = !isWarmupOpen;
+            const body = document.getElementById('warmup-checklist-body');
+            const chevron = document.getElementById('warmup-chevron');
+            if (isWarmupOpen) {
+                body.classList.remove('hidden');
+                chevron.style.transform = 'rotate(180deg)';
+            } else {
+                body.classList.add('hidden');
+                chevron.style.transform = 'rotate(0deg)';
+            }
+        }
+
+        function saveWarmupState(idx, checked) {
+            appState.warmupChecked[idx] = checked;
+            saveAppState();
+            updateWarmupBadge();
+            if (checked) showToast("Đã hoàn thành khởi động!");
+        }
+
+        function updateWarmupBadge() {
+            const count = appState.warmupChecked.filter(Boolean).length;
+            const pill = document.getElementById('warmup-progress-pill');
+            if (pill) pill.innerText = `${count}/3`;
+        }
+
+        function restoreWarmupUI() {
+            const boxes = document.querySelectorAll('#warmup-checklist-body input[type="checkbox"]');
+            boxes.forEach((box, idx) => {
+                box.checked = !!appState.warmupChecked[idx];
+            });
+            updateWarmupBadge();
+        }
+
+        // =========================================================================
+        // 7. ĐỒNG HỒ NGHỈ GIỮA HIỆP (CHÍNH XÁC THEO GIỜ THỰC + WAKE LOCK + BÁO RUNG)
+        // =========================================================================
+        const REST_TIMER_STORAGE_KEY = "fitpro99_rest_timer_v1";
+        const WAKE_LOCK_PREF_KEY = "fitpro99_wake_lock_pref";
+        const ORIGINAL_DOC_TITLE = document.title;
+
+        let restTimerInterval = null;
+        let restSecondsLeft = 90;
+        let restEndAt = 0; // timestamp ms khi hết giờ
+        let isRestPaused = false;
+        let restCompletedNotified = false;
+        let keepScreenAwake = localStorage.getItem(WAKE_LOCK_PREF_KEY) === 'true';
+        let screenWakeLock = null;
+        let sharedAudioCtx = null;
+
+        function unlockAudioContext() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                if (!sharedAudioCtx) sharedAudioCtx = new AudioCtx();
+                if (sharedAudioCtx.state === 'suspended') {
+                    sharedAudioCtx.resume().catch(() => {});
+                }
+            } catch (e) {}
+        }
+
+        function saveRestTimerSnapshot() {
+            try {
+                localStorage.setItem(REST_TIMER_STORAGE_KEY, JSON.stringify({
+                    endAt: restEndAt,
+                    pausedLeft: restSecondsLeft,
+                    isPaused: isRestPaused,
+                    completedNotified: restCompletedNotified
+                }));
+            } catch (e) {}
+        }
+
+        function clearRestTimerSnapshot() {
+            try {
+                localStorage.removeItem(REST_TIMER_STORAGE_KEY);
+            } catch (e) {}
+        }
+
+        async function acquireScreenWakeLock() {
+            updateWakeLockStatusUI();
+            if (!keepScreenAwake || !restEndAt || isRestPaused || restSecondsLeft <= 0) return;
+            if (!('wakeLock' in navigator)) return;
+            try {
+                if (!screenWakeLock) {
+                    screenWakeLock = await navigator.wakeLock.request('screen');
+                    screenWakeLock.addEventListener('release', () => {
+                        screenWakeLock = null;
+                        updateWakeLockStatusUI();
+                    });
+                    updateWakeLockStatusUI();
+                }
+            } catch (e) {
+                updateWakeLockStatusUI();
+            }
+        }
+
+        async function releaseScreenWakeLock() {
+            if (screenWakeLock) {
+                try {
+                    await screenWakeLock.release();
+                } catch (e) {}
+                screenWakeLock = null;
+            }
+            updateWakeLockStatusUI();
+        }
+
+        function toggleWakeLockPreference(checked) {
+            keepScreenAwake = !!checked;
+            try {
+                localStorage.setItem(WAKE_LOCK_PREF_KEY, keepScreenAwake ? 'true' : 'false');
+            } catch (e) {}
+            if (keepScreenAwake && restEndAt && !isRestPaused && restSecondsLeft > 0) {
+                acquireScreenWakeLock();
+            } else {
+                releaseScreenWakeLock();
+            }
+            updateWakeLockStatusUI();
+        }
+
+        function updateWakeLockStatusUI() {
+            const box = document.getElementById('toggle-wake-lock');
+            if (box) box.checked = keepScreenAwake;
+
+            const statusEl = document.getElementById('timer-wakelock-status');
+            if (statusEl) {
+                if (screenWakeLock) {
+                    statusEl.innerText = "🔆 Đang giữ sáng màn hình • Chạy theo giờ thực";
+                    statusEl.className = "text-[10px] text-emerald-400 mt-1 font-semibold";
+                } else if (keepScreenAwake && restEndAt && !isRestPaused && restSecondsLeft > 0) {
+                    statusEl.innerText = "⏱ Đang chạy theo giờ thực (tắt màn không ngưng)";
+                    statusEl.className = "text-[10px] text-zinc-400 mt-1";
+                } else {
+                    statusEl.innerText = "⏱ Đếm theo giờ thực • Tắt màn vẫn chạy đúng giờ";
+                    statusEl.className = "text-[10px] text-zinc-500 mt-1";
+                }
+            }
+            updateNotificationPermUI();
+        }
+
+        function updateNotificationPermUI() {
+            const btn = document.getElementById('btn-notify-perm');
+            if (!btn) return;
+            if (!('Notification' in window)) {
+                btn.innerText = "🔊 Âm thanh & Rung";
+                return;
+            }
+            if (Notification.permission === 'granted') {
+                btn.innerText = "✓ Đã bật thông báo";
+                btn.className = "px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-500/40 text-[10px] font-bold text-emerald-300";
+            } else if (Notification.permission === 'denied') {
+                btn.innerText = "Đã chặn (Mở cài đặt)";
+                btn.className = "px-2.5 py-1 rounded-lg bg-studio-800 border border-white/10 text-[10px] font-bold text-zinc-400";
+            } else {
+                btn.innerText = "🔔 Bật thông báo";
+                btn.className = "px-2.5 py-1 rounded-lg bg-studio-800 hover:bg-studio-700 border border-white/10 text-[10px] font-bold text-orange-400 active:scale-95";
+            }
+        }
+
+        async function requestTimerNotificationPermission() {
+            unlockAudioContext();
+            if (!('Notification' in window)) {
+                showToast("Trình duyệt hỗ trợ âm báo & rung khi hết giờ!");
+                return;
+            }
+            try {
+                const perm = await Notification.requestPermission();
+                updateNotificationPermUI();
+                if (perm === 'granted') {
+                    showToast("Đã bật thông báo hết giờ nghỉ!");
+                } else {
+                    showToast("Bạn chưa cấp quyền thông báo, app vẫn rung & kêu bíp!");
+                }
+            } catch (e) {}
+        }
+
+        function openTimerModal() {
+            unlockAudioContext();
+            document.getElementById('rest-timer-modal').classList.remove('hidden');
+            updateWakeLockStatusUI();
+        }
+
+        function closeTimerModal() {
+            document.getElementById('rest-timer-modal').classList.add('hidden');
+        }
+
+        function playWebAudioBeep() {
+            try {
+                const AudioCtx = window.AudioContext || window.webkitAudioContext;
+                if (!AudioCtx) return;
+                const ctx = sharedAudioCtx || new AudioCtx();
+                if (ctx.state === 'suspended') ctx.resume().catch(() => {});
+                [523.25, 659.25, 783.99, 1046.5].forEach((freq, i) => {
+                    const osc = ctx.createOscillator();
+                    const gain = ctx.createGain();
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(freq, ctx.currentTime + i * 0.15);
+                    gain.gain.setValueAtTime(0.3, ctx.currentTime + i * 0.15);
+                    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.15 + 0.28);
+                    osc.connect(gain);
+                    gain.connect(ctx.destination);
+                    osc.start(ctx.currentTime + i * 0.15);
+                    osc.stop(ctx.currentTime + i * 0.15 + 0.3);
+                });
+            } catch (e) {}
+        }
+
+        function triggerRestFinishedAlerts() {
+            playWebAudioBeep();
+            if (navigator.vibrate) {
+                try { navigator.vibrate([300, 120, 300, 120, 500]); } catch (e) {}
+            }
+            if ('Notification' in window && Notification.permission === 'granted') {
+                try {
+                    new Notification("GYM WINCAT — Hết giờ nghỉ!", {
+                        body: "Đã nghỉ xong, vào hiệp tiếp theo ngay!",
+                        icon: "./logo.png",
+                        tag: "fitpro99-rest-done"
+                    });
+                } catch (e) {}
+            }
+            const box = document.getElementById('timer-display-box');
+            if (box) {
+                box.classList.add('border-emerald-400', 'bg-emerald-500/15');
+            }
+            document.title = "🔔 Hết giờ nghỉ! — GYM WINCAT";
+            showToast("Hết giờ nghỉ! Vào hiệp tiếp theo!");
+        }
+
+        function clearFinishedAlertStyle() {
+            const box = document.getElementById('timer-display-box');
+            if (box) {
+                box.classList.remove('border-emerald-400', 'bg-emerald-500/15');
+            }
+            document.title = ORIGINAL_DOC_TITLE;
+        }
+
+        function syncRestTimerFromClock() {
+            if (!restEndAt || isRestPaused) return;
+            const remaining = Math.max(0, Math.ceil((restEndAt - Date.now()) / 1000));
+            restSecondsLeft = remaining;
+            updateRestTimerDisplay();
+
+            if (remaining <= 0) {
+                clearInterval(restTimerInterval);
+                restTimerInterval = null;
+                restEndAt = 0;
+                document.getElementById('timer-sub-text').innerText = "Hết giờ! Vào hiệp tiếp theo!";
+                document.getElementById('header-timer-badge').innerText = "Vào hiệp!";
+                releaseScreenWakeLock();
+                if (!restCompletedNotified) {
+                    restCompletedNotified = true;
+                    triggerRestFinishedAlerts();
+                }
+                clearRestTimerSnapshot();
+            }
+        }
+
+        function startRestCountdown(sec) {
+            unlockAudioContext();
+            clearInterval(restTimerInterval);
+            clearFinishedAlertStyle();
+            restSecondsLeft = sec;
+            restEndAt = Date.now() + sec * 1000;
+            isRestPaused = false;
+            restCompletedNotified = false;
+
+            document.getElementById('btn-timer-pause').innerText = "Tạm dừng";
+            document.getElementById('timer-sub-text').innerText = "Đang nghỉ phục hồi cơ...";
+            updateRestTimerDisplay();
+            saveRestTimerSnapshot();
+            acquireScreenWakeLock();
+
+            restTimerInterval = setInterval(syncRestTimerFromClock, 250);
+        }
+
+        function restoreRestTimerIfRunning() {
+            try {
+                const raw = localStorage.getItem(REST_TIMER_STORAGE_KEY);
+                if (!raw) return;
+                const snap = JSON.parse(raw);
+                if (!snap) return;
+
+                if (snap.isPaused && snap.pausedLeft > 0) {
+                    restSecondsLeft = snap.pausedLeft;
+                    restEndAt = 0;
+                    isRestPaused = true;
+                    restCompletedNotified = false;
+                    document.getElementById('btn-timer-pause').innerText = "Tiếp tục";
+                    document.getElementById('timer-sub-text').innerText = "Đang tạm dừng";
+                    updateRestTimerDisplay();
+                    return;
+                }
+
+                if (snap.endAt && snap.endAt > 0) {
+                    restEndAt = snap.endAt;
+                    isRestPaused = false;
+                    restCompletedNotified = !!snap.completedNotified;
+                    const remaining = Math.max(0, Math.ceil((restEndAt - Date.now()) / 1000));
+                    if (remaining > 0) {
+                        restSecondsLeft = remaining;
+                        document.getElementById('btn-timer-pause').innerText = "Tạm dừng";
+                        document.getElementById('timer-sub-text').innerText = "Đang nghỉ phục hồi cơ...";
+                        updateRestTimerDisplay();
+                        clearInterval(restTimerInterval);
+                        restTimerInterval = setInterval(syncRestTimerFromClock, 250);
+                    } else {
+                        syncRestTimerFromClock();
+                    }
+                }
+            } catch (e) {}
+        }
+
+        function updateRestTimerDisplay() {
+            const s = Math.max(0, restSecondsLeft);
+            const mStr = Math.floor(s / 60).toString().padStart(2, '0');
+            const sStr = (s % 60).toString().padStart(2, '0');
+            const text = `${mStr}:${sStr}`;
+            document.getElementById('timer-clock-text').innerText = text;
+            document.getElementById('header-timer-badge').innerText = s > 0 ? text : "Nghỉ 90s";
+        }
+
+        function toggleRestPause() {
+            unlockAudioContext();
+            if (restSecondsLeft <= 0 && !isRestPaused) return;
+            if (!isRestPaused) {
+                // Đang chạy -> Tạm dừng, lưu số giây còn lại thực tế
+                if (restEndAt > 0) {
+                    restSecondsLeft = Math.max(0, Math.ceil((restEndAt - Date.now()) / 1000));
+                }
+                isRestPaused = true;
+                restEndAt = 0;
+                clearInterval(restTimerInterval);
+                restTimerInterval = null;
+                releaseScreenWakeLock();
+                document.getElementById('btn-timer-pause').innerText = "Tiếp tục";
+                document.getElementById('timer-sub-text').innerText = "Đang tạm dừng";
+                saveRestTimerSnapshot();
+            } else {
+                // Tiếp tục từ số giây đang tạm dừng
+                isRestPaused = false;
+                restEndAt = Date.now() + restSecondsLeft * 1000;
+                document.getElementById('btn-timer-pause').innerText = "Tạm dừng";
+                document.getElementById('timer-sub-text').innerText = "Đang nghỉ phục hồi cơ...";
+                saveRestTimerSnapshot();
+                acquireScreenWakeLock();
+                clearInterval(restTimerInterval);
+                restTimerInterval = setInterval(syncRestTimerFromClock, 250);
+            }
+            updateRestTimerDisplay();
+            updateWakeLockStatusUI();
+        }
+
+        function resetRestTimer() {
+            clearInterval(restTimerInterval);
+            restTimerInterval = null;
+            restSecondsLeft = 90;
+            restEndAt = 0;
+            isRestPaused = false;
+            restCompletedNotified = false;
+            clearFinishedAlertStyle();
+            clearRestTimerSnapshot();
+            releaseScreenWakeLock();
+            document.getElementById('btn-timer-pause').innerText = "Tạm dừng";
+            document.getElementById('timer-clock-text').innerText = "01:30";
+            document.getElementById('timer-sub-text').innerText = "Sẵn sàng đếm ngược";
+            document.getElementById('header-timer-badge').innerText = "Nghỉ 90s";
+        }
+
+        // Đồng bộ lại ngay khi mở sáng màn hình / quay lại tab
+        document.addEventListener('visibilitychange', () => {
+            if (document.visibilityState === 'visible') {
+                syncRestTimerFromClock();
+                acquireScreenWakeLock();
+            }
+        });
+        window.addEventListener('focus', () => {
+            syncRestTimerFromClock();
+            acquireScreenWakeLock();
+        });
+        window.addEventListener('pageshow', syncRestTimerFromClock);
+
+        // =========================================================================
+        // 8. BỘ ĐẾM NƯỚC 2.800ML THẢI MUỐI GỌN MẶT
+        // =========================================================================
+        function renderWaterTracker() {
+            const target = 2800;
+            const pct = Math.min(100, Math.round((appState.waterMl / target) * 100));
+            document.getElementById('water-ml-text').innerText = appState.waterMl.toLocaleString('vi-VN');
+            document.getElementById('water-bar').style.width = `${pct}%`;
+        }
+
+        function addWaterIntake(ml) {
+            appState.waterMl += ml;
+            appState.waterDate = new Date().toDateString();
+            saveAppState();
+            renderWaterTracker();
+            showToast(`Đã uống thêm +${ml}ml nước!`);
+        }
+
+        function resetWaterIntake() {
+            appState.waterMl = 0;
+            saveAppState();
+            renderWaterTracker();
+            showToast("Đã đặt lại lượng nước hôm nay");
+        }
+
+        // =========================================================================
+        // 8B. HỆ THỐNG ĐIỂM DANH HÀNG NGÀY (KHÔNG TẬP = KHÔNG TÍNH)
+        // =========================================================================
+        let attendanceViewYear = new Date().getFullYear();
+        let attendanceViewMonth = new Date().getMonth(); // 0..11
+        let selectedAttendanceKey = null;
+
+        function getLocalDateKey(d = new Date()) {
+            const y = d.getFullYear();
+            const m = String(d.getMonth() + 1).padStart(2, '0');
+            const day = String(d.getDate()).padStart(2, '0');
+            return `${y}-${m}-${day}`;
+        }
+
+        function formatDisplayDate(dateKey) {
+            const parts = dateKey.split('-');
+            if (parts.length !== 3) return dateKey;
+            return `${parts[2]}/${parts[1]}/${parts[0]}`;
+        }
+
+        function isDayTrained(dateKey) {
+            const rec = appState.attendance && appState.attendance[dateKey];
+            if (!rec) return false;
+            if (Array.isArray(rec.tickedIds)) return rec.tickedIds.length > 0;
+            return (rec.setsCount || 0) > 0;
+        }
+
+        function getDaySetsCount(dateKey) {
+            const rec = appState.attendance && appState.attendance[dateKey];
+            if (!rec) return 0;
+            if (Array.isArray(rec.tickedIds)) return rec.tickedIds.length;
+            return rec.setsCount || 0;
+        }
+
+        function recordTodaySetAttendance(exId, setIdx, isDone) {
+            if (!appState.attendance || typeof appState.attendance !== 'object') {
+                appState.attendance = {};
+            }
+            const todayKey = getLocalDateKey();
+            const token = `${exId}#${setIdx}`;
+            const curRec = appState.attendance[todayKey];
+
+            if (isDone) {
+                const now = new Date();
+                const timeStr = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+                const dayObj = getCurrentDayObj();
+                const isSixMonth = appState.activeProgram === '6month' && SIX_MONTH_LIST.length > 0;
+                const progLabel = isSixMonth
+                    ? `6 Tháng (${SIX_MONTH_LIST[appState.sixMonthPhase].shortTitle})`
+                    : "GYM WINCAT Recomp";
+                const ticked = curRec && Array.isArray(curRec.tickedIds) ? [...curRec.tickedIds] : [];
+                if (!ticked.includes(token)) ticked.push(token);
+
+                appState.attendance[todayKey] = {
+                    date: todayKey,
+                    program: progLabel,
+                    dayTitle: dayObj.title || "Buổi tập",
+                    tickedIds: ticked,
+                    updatedAt: timeStr
+                };
+            } else if (curRec && Array.isArray(curRec.tickedIds)) {
+                curRec.tickedIds = curRec.tickedIds.filter(t => t !== token);
+                if (curRec.tickedIds.length === 0) {
+                    // Không còn hiệp nào hoàn thành hôm nay -> xóa điểm danh để không tính ngày không tập
+                    delete appState.attendance[todayKey];
+                }
+            }
+        }
+
+        function getAttendanceStats(viewYear, viewMonth) {
+            const todayKey = getLocalDateKey();
+            const todayDone = isDayTrained(todayKey);
+            const todaySets = getDaySetsCount(todayKey);
+
+            const allTrainedKeys = Object.keys(appState.attendance || {}).filter(isDayTrained).sort();
+            const totalDays = allTrainedKeys.length;
+
+            const monthPrefix = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}-`;
+            const viewMonthDays = allTrainedKeys.filter(k => k.startsWith(monthPrefix)).length;
+
+            const now = new Date();
+            const curMonthPrefix = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, '0')}-`;
+            const currentMonthDays = allTrainedKeys.filter(k => k.startsWith(curMonthPrefix)).length;
+
+            // Tính chuỗi liên tiếp (Streak): bắt đầu từ hôm nay nếu hôm nay đã tập, hoặc từ hôm qua nếu hôm nay chưa tập
+            let streak = 0;
+            const cursor = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+            if (!todayDone) {
+                cursor.setDate(cursor.getDate() - 1);
+            }
+            while (isDayTrained(getLocalDateKey(cursor))) {
+                streak++;
+                cursor.setDate(cursor.getDate() - 1);
+            }
+
+            return {
+                todayKey,
+                todayDone,
+                todaySets,
+                totalDays,
+                viewMonthDays,
+                currentMonthDays,
+                streak,
+                allTrainedKeys
+            };
+        }
+
+        function renderTodayAttendanceBanner() {
+            const box = document.getElementById('today-attendance-banner');
+            if (!box) return;
+            const stats = getAttendanceStats(attendanceViewYear, attendanceViewMonth);
+
+            if (stats.todayDone) {
+                box.className = "studio-card rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border border-emerald-500/40 bg-emerald-500/10";
+                box.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-emerald-400">
+                            <i data-lucide="calendar-check-2" class="w-3.5 h-3.5 shrink-0"></i>
+                            <span class="truncate">Đã điểm danh hôm nay (${stats.todaySets} hiệp)</span>
+                        </div>
+                        <div class="text-[9px] text-zinc-300 mt-0.5">
+                            Tháng này: <strong class="text-white">${stats.currentMonthDays} buổi</strong> • Chuỗi: <strong class="text-orange-400">${stats.streak} ngày</strong>
+                        </div>
+                    </div>
+                    <button onclick="switchMainTab('progress')" class="px-2.5 py-1 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-[10px] font-extrabold text-emerald-300 shrink-0 active:scale-95">
+                        Lịch tháng →
+                    </button>
+                `;
+            } else {
+                box.className = "studio-card rounded-2xl px-3 py-2 flex items-center justify-between gap-2 border border-white/10";
+                box.innerHTML = `
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-1.5 text-[11px] font-extrabold text-zinc-300">
+                            <i data-lucide="calendar" class="w-3.5 h-3.5 text-zinc-400 shrink-0"></i>
+                            <span class="truncate">Chưa điểm danh hôm nay (${formatDisplayDate(stats.todayKey)})</span>
+                        </div>
+                        <div class="text-[9px] text-zinc-400 mt-0.5">
+                            Không tập = Không tính • Tick ≥ 1 hiệp để điểm danh
+                        </div>
+                    </div>
+                    <button onclick="switchMainTab('progress')" class="px-2.5 py-1 rounded-lg bg-studio-850 hover:bg-studio-800 border border-white/10 text-[10px] font-bold text-orange-400 shrink-0 active:scale-95">
+                        Lịch tháng →
+                    </button>
+                `;
+            }
+            lucide.createIcons();
+        }
+
+        function changeAttendanceMonth(delta) {
+            attendanceViewMonth += delta;
+            if (attendanceViewMonth < 0) {
+                attendanceViewMonth = 11;
+                attendanceViewYear--;
+            } else if (attendanceViewMonth > 11) {
+                attendanceViewMonth = 0;
+                attendanceViewYear++;
+            }
+            renderAttendanceCalendar();
+        }
+
+        function selectAttendanceDate(dateKey) {
+            selectedAttendanceKey = dateKey;
+            renderAttendanceCalendar();
+        }
+
+        function renderAttendanceCalendar() {
+            const gridEl = document.getElementById('attendance-calendar-grid');
+            const labelEl = document.getElementById('attendance-month-label');
+            const detailEl = document.getElementById('attendance-day-detail');
+            const recentEl = document.getElementById('attendance-recent-list');
+            if (!gridEl) return;
+
+            const stats = getAttendanceStats(attendanceViewYear, attendanceViewMonth);
+            if (!selectedAttendanceKey) selectedAttendanceKey = stats.todayKey;
+
+            if (labelEl) labelEl.innerText = `Tháng ${attendanceViewMonth + 1}/${attendanceViewYear}`;
+            const todayStatEl = document.getElementById('att-stat-today');
+            if (todayStatEl) {
+                todayStatEl.innerText = stats.todayDone ? `✓ ${stats.todaySets} hiệp` : 'Chưa tập';
+                todayStatEl.className = `text-[11px] font-black mt-0.5 ${stats.todayDone ? 'text-emerald-400' : 'text-zinc-400'}`;
+            }
+            const monthStatEl = document.getElementById('att-stat-month');
+            if (monthStatEl) monthStatEl.innerText = `${stats.viewMonthDays} buổi`;
+            const totalStatEl = document.getElementById('att-stat-total');
+            if (totalStatEl) totalStatEl.innerText = `${stats.totalDays} buổi`;
+            const streakStatEl = document.getElementById('att-stat-streak');
+            if (streakStatEl) streakStatEl.innerText = `${stats.streak} ngày`;
+
+            const firstDay = new Date(attendanceViewYear, attendanceViewMonth, 1);
+            const daysInMonth = new Date(attendanceViewYear, attendanceViewMonth + 1, 0).getDate();
+            const startOffset = (firstDay.getDay() + 6) % 7; // T2 = 0 .. CN = 6
+
+            let cellsHtml = '';
+            for (let i = 0; i < startOffset; i++) {
+                cellsHtml += `<div class="h-7"></div>`;
+            }
+
+            for (let dayNum = 1; dayNum <= daysInMonth; dayNum++) {
+                const dateKey = `${attendanceViewYear}-${String(attendanceViewMonth + 1).padStart(2, '0')}-${String(dayNum).padStart(2, '0')}`;
+                const trained = isDayTrained(dateKey);
+                const isToday = dateKey === stats.todayKey;
+                const isSelected = dateKey === selectedAttendanceKey;
+                const isFuture = dateKey > stats.todayKey;
+
+                let cls = 'bg-studio-900 border-white/5 text-zinc-400';
+                if (trained) {
+                    cls = 'bg-emerald-500/25 border-emerald-500/60 text-emerald-300 font-black';
+                } else if (isFuture) {
+                    cls = 'bg-studio-950 border-white/5 text-zinc-600';
+                }
+
+                const ringCls = isSelected
+                    ? 'ring-2 ring-orange-400'
+                    : (isToday ? 'border-orange-500/70' : '');
+
+                cellsHtml += `
+                    <button onclick="selectAttendanceDate('${dateKey}')"
+                        class="h-7 rounded-lg border text-[10px] font-bold flex items-center justify-center relative transition active:scale-90 ${cls} ${ringCls}">
+                        <span>${dayNum}</span>
+                        ${trained ? '<span class="absolute bottom-0.5 w-1 h-1 rounded-full bg-emerald-400"></span>' : ''}
+                    </button>
+                `;
+            }
+            gridEl.innerHTML = cellsHtml;
+
+            if (detailEl) {
+                const rec = appState.attendance[selectedAttendanceKey];
+                if (rec && isDayTrained(selectedAttendanceKey)) {
+                    const setsCount = getDaySetsCount(selectedAttendanceKey);
+                    detailEl.innerHTML = `
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="font-extrabold text-emerald-400">✓ ${formatDisplayDate(selectedAttendanceKey)} — Đã điểm danh (${setsCount} hiệp)</span>
+                            <span class="text-[9px] text-zinc-400">${rec.updatedAt || ''}</span>
+                        </div>
+                        <div class="text-zinc-300 mt-0.5 truncate">${rec.program || ''} • <strong>${rec.dayTitle || ''}</strong></div>
+                    `;
+                } else {
+                    const isFuture = selectedAttendanceKey > stats.todayKey;
+                    detailEl.innerHTML = `
+                        <div class="font-bold text-zinc-400">
+                            ${formatDisplayDate(selectedAttendanceKey)} — ${isFuture ? 'Ngày sắp tới' : 'Không có dữ liệu tập (Không tính điểm danh)'}
+                        </div>
+                    `;
+                }
+            }
+
+            if (recentEl) {
+                const recentKeys = [...stats.allTrainedKeys].reverse().slice(0, 5);
+                if (recentKeys.length === 0) {
+                    recentEl.innerHTML = `<div class="text-[10px] text-zinc-500 text-center py-1">Chưa có buổi tập nào được điểm danh.</div>`;
+                } else {
+                    recentEl.innerHTML = `
+                        <div class="text-[9px] font-bold uppercase text-zinc-400 pt-1">Lịch Sử Điểm Danh Gần Nhất</div>
+                        ${recentKeys.map(k => {
+                            const r = appState.attendance[k];
+                            return `
+                                <div class="flex items-center justify-between bg-studio-950 px-2.5 py-1.5 rounded-xl border border-white/5 text-[10px]">
+                                    <div class="min-w-0 pr-2">
+                                        <span class="font-extrabold text-emerald-400 mr-1">${formatDisplayDate(k)}</span>
+                                        <span class="text-zinc-300 truncate">${r.dayTitle || ''}</span>
+                                    </div>
+                                    <span class="text-[9px] font-mono font-bold text-zinc-400 shrink-0">${getDaySetsCount(k)} hiệp</span>
+                                </div>
+                            `;
+                        }).join('')}
+                    `;
+                }
+            }
+        }
+
+        // =========================================================================
+        // 9. TAB TIẾN ĐỘ BODY RECOMP: BIỂU ĐỒ SVG TƯƠNG TÁC & SAO LƯU JSON
+        // =========================================================================
+        function renderMeasurementsUI() {
+            const m = appState.measurements;
+            document.getElementById('stat-weight-val').innerText = `${m.weight.toFixed(1)} kg`;
+            document.getElementById('stat-shoulder-val').innerText = `${m.shoulder} cm`;
+            document.getElementById('stat-waist-val').innerText = `${m.waist} cm`;
+        }
+
+        function saveBodyMeasurements() {
+            const w = parseFloat(document.getElementById('input-weight').value);
+            const s = parseFloat(document.getElementById('input-shoulder').value);
+            const wa = parseFloat(document.getElementById('input-waist').value);
+
+            if (!isNaN(w) && w >= 40 && w <= 150) appState.measurements.weight = w;
+            if (!isNaN(s) && s >= 70 && s <= 160) appState.measurements.shoulder = s;
+            if (!isNaN(wa) && wa >= 50 && wa <= 140) appState.measurements.waist = wa;
+
+            const today = new Date();
+            const label = `${today.getDate()}/${today.getMonth() + 1}`;
+            appState.measurements.history.push({
+                label: label,
+                weight: appState.measurements.weight,
+                shoulder: appState.measurements.shoulder,
+                waist: appState.measurements.waist
+            });
+
+            if (appState.measurements.history.length > 8) {
+                appState.measurements.history.shift();
+            }
+
+            document.getElementById('input-weight').value = '';
+            document.getElementById('input-shoulder').value = '';
+            document.getElementById('input-waist').value = '';
+
+            saveAppState();
+            renderMeasurementsUI();
+            renderSvgTrendChart();
+            showToast("Đã lưu số đo Vai, Bụng & Cân nặng!");
+        }
+
+        function renderSvgTrendChart() {
+            const container = document.getElementById('svg-trend-chart-box');
+            if (!container) return;
+
+            const hist = appState.measurements.history;
+            const W = 340, H = 155;
+            const padL = 28, padR = 16, padT = 18, padB = 22;
+            const plotW = W - padL - padR;
+            const plotH = H - padT - padB;
+
+            const minVal = 65, maxVal = 120;
+            const getY = (val) => padT + plotH - ((val - minVal) / (maxVal - minVal)) * plotH;
+            const getX = (idx) => hist.length === 1
+                ? padL + plotW / 2
+                : padL + (plotW / (hist.length - 1)) * idx;
+
+            const shoulderPoints = hist.map((pt, i) => `${getX(i)},${getY(pt.shoulder)}`).join(' ');
+            const waistPoints = hist.map((pt, i) => `${getX(i)},${getY(pt.waist)}`).join(' ');
+
+            const gridLines = [120, 92, 65].map(val => {
+                const y = getY(val);
+                return `
+                    <line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="rgba(255,255,255,0.07)" stroke-width="1"/>
+                    <text x="4" y="${y + 3}" fill="#71717a" font-size="9" font-family="Inter, sans-serif">${val}</text>
+                `;
+            }).join('');
+
+            const nodesHtml = hist.map((pt, i) => {
+                const x = getX(i);
+                const yS = getY(pt.shoulder);
+                const yW = getY(pt.waist);
+                return `
+                    <circle cx="${x}" cy="${yS}" r="3.5" fill="#fb923c"/>
+                    <text x="${x}" y="${yS - 7}" fill="#fed7aa" font-size="9" font-weight="bold" text-anchor="middle">${pt.shoulder}</text>
+                    <circle cx="${x}" cy="${yW}" r="3.5" fill="#38bdf8"/>
+                    <text x="${x}" y="${yW - 7}" fill="#bae6fd" font-size="9" font-weight="bold" text-anchor="middle">${pt.waist}</text>
+                    <text x="${x}" y="${H - 5}" fill="#a1a1aa" font-size="9" text-anchor="middle">${pt.label}</text>
+                `;
+            }).join('');
+
+            container.innerHTML = `
+                <svg viewBox="0 0 ${W} ${H}" class="w-full h-36 block">
+                    ${gridLines}
+                    ${hist.length > 1 ? `<polyline fill="none" stroke="#fb923c" stroke-width="2.2" points="${shoulderPoints}"/>` : ''}
+                    ${hist.length > 1 ? `<polyline fill="none" stroke="#38bdf8" stroke-width="2.2" points="${waistPoints}"/>` : ''}
+                    ${nodesHtml}
+                </svg>
+            `;
+        }
+
+        function renderWeightSummaryTable() {
+            const container = document.getElementById('weight-summary-table');
+            const titleEl = document.getElementById('weight-summary-title');
+            if (!container) return;
+
+            const isSixMonth = appState.activeProgram === '6month' && SIX_MONTH_LIST.length > 0;
+            if (titleEl) {
+                if (isSixMonth) {
+                    const phase = SIX_MONTH_LIST[appState.sixMonthPhase] || SIX_MONTH_LIST[0];
+                    titleEl.innerText = `Bảng Mức Tạ — ${phase.shortTitle} (Thể Hình 6 Tháng)`;
+                } else {
+                    titleEl.innerText = "Bảng Mức Tạ Khởi Điểm → Mục Tiêu 12 Tuần (GYM WINCAT)";
+                }
+            }
+
+            const keyExercises = [];
+            const daysSource = getActiveDays();
+            daysSource.forEach(d => {
+                if (d.exercises) {
+                    d.exercises.forEach(ex => {
+                        if (ex.targetWeight > 0) keyExercises.push({ day: d.shortDay, ...ex });
+                    });
+                }
+            });
+
+            container.innerHTML = keyExercises.map(ex => {
+                const log = appState.exerciseLogs[ex.id];
+                const curMax = log ? Math.max(ex.startWeight, ...log.sets.map(s => parseFloat(s.weight) || 0)) : ex.startWeight;
+                return `
+                    <div class="flex items-center justify-between bg-studio-950 px-2.5 py-2 rounded-xl border border-white/5">
+                        <div class="min-w-0 pr-2">
+                            <span class="text-[10px] font-extrabold text-orange-400 mr-1">[${ex.day}]</span>
+                            <span class="font-semibold text-zinc-200 truncate text-[11px]">${ex.name}</span>
+                        </div>
+                        <div class="text-right shrink-0 font-mono text-[10px]">
+                            <span class="text-zinc-400">${curMax}</span>
+                            <span class="text-zinc-600 mx-0.5">→</span>
+                            <span class="font-extrabold text-emerald-400">${ex.targetText}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        function exportBackupJSON() {
+            const dataStr = JSON.stringify(appState, null, 2);
+            const blob = new Blob([dataStr], { type: "application/json" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = `gym-wincat-backup-${getLocalDateKey()}.json`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+            showToast("Đã tải file sao lưu JSON!");
+        }
+
+        function triggerImportBackupJSON() {
+            const input = document.getElementById('import-backup-input');
+            if (input) {
+                input.value = '';
+                input.click();
+            }
+        }
+
+        function importBackupJSON(event) {
+            const file = event.target && event.target.files && event.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function (e) {
+                try {
+                    const parsed = JSON.parse(e.target.result);
+                    if (!parsed || typeof parsed !== 'object' || (!parsed.exerciseLogs && !parsed.measurements && !parsed.attendance)) {
+                        showToast("File JSON không đúng định dạng GYM WINCAT!");
+                        return;
+                    }
+                    appState = {
+                        ...appState,
+                        ...parsed,
+                        attendance: parsed.attendance && typeof parsed.attendance === 'object' ? parsed.attendance : (appState.attendance || {}),
+                        measurements: {
+                            ...appState.measurements,
+                            ...(parsed.measurements || {})
+                        }
+                    };
+                    initExerciseLogList(WEEKLY_SCHEDULE);
+                    SIX_MONTH_LIST.forEach(phase => {
+                        (phase.weeks || []).forEach(week => initExerciseLogList(week.days));
+                    });
+                    saveAppState();
+                    renderProgramSwitcherUI();
+                    renderWeekDaySelector();
+                    renderQuickJumpPills();
+                    renderTodayAttendanceBanner();
+                    renderExerciseCards();
+                    restoreWarmupUI();
+                    renderWaterTracker();
+                    renderMeasurementsUI();
+                    renderAttendanceCalendar();
+                    renderWeightSummaryTable();
+                    renderSvgTrendChart();
+                    showToast("Đã khôi phục toàn bộ dữ liệu từ JSON!");
+                } catch (err) {
+                    showToast("Không đọc được file JSON sao lưu!");
+                }
+            };
+            reader.readAsText(file);
+        }
+
+        function resetAllDataConfirm() {
+            document.getElementById('confirm-reset-modal').classList.remove('hidden');
+        }
+
+        function closeResetConfirmModal() {
+            document.getElementById('confirm-reset-modal').classList.add('hidden');
+        }
+
+        function executeResetAllData() {
+            localStorage.removeItem(STORAGE_KEY);
+            location.reload();
+        }
+
+        // =========================================================================
+        // 10. ĐIỀU HƯỚNG TAB & TOAST
+        // =========================================================================
+        function switchMainTab(tabName) {
+            ['workout', 'nutrition', 'progress', 'ai'].forEach(t => {
+                document.getElementById(`tab-${t}`).classList.add('hidden');
+                const btn = document.getElementById(`tab-btn-${t}`);
+                btn.classList.remove('bg-orange-500/15', 'text-orange-400');
+                btn.classList.add('text-zinc-400');
+            });
+
+            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-btn-${tabName}`);
+            activeBtn.classList.remove('text-zinc-400');
+            activeBtn.classList.add('bg-orange-500/15', 'text-orange-400');
+
+            if (tabName === 'progress') {
+                renderAttendanceCalendar();
+                renderWeightSummaryTable();
+                renderSvgTrendChart();
+            }
+            if (tabName === 'ai') {
+                updateAiKeyStatusUI();
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function showToast(msg) {
+            const box = document.getElementById('toast-notification');
+            document.getElementById('toast-text').innerText = msg;
+            box.classList.remove('opacity-0');
+            setTimeout(() => box.classList.add('opacity-0'), 2000);
+        }
+
+        // =========================================================================
+        // 11. TRỢ LÝ HLV WINCAT (TRẢ LỜI TRỰC TIẾP TRONG APP & GEMINI CLOUD)
+        // =========================================================================
+        const GEMINI_KEY_STORAGE = "fitpro99_gemini_api_key";
+
+        function toggleApiKeyBox() {
+            const box = document.getElementById('ai-key-setup-box');
+            if (!box) return;
+            box.classList.toggle('hidden');
+            const saved = localStorage.getItem(GEMINI_KEY_STORAGE) || "";
+            const input = document.getElementById('gemini-api-key-input');
+            if (input && saved) input.value = saved;
+        }
+
+        function saveGeminiApiKey() {
+            const input = document.getElementById('gemini-api-key-input');
+            if (!input) return;
+            const key = input.value.trim();
+            if (key) {
+                localStorage.setItem(GEMINI_KEY_STORAGE, key);
+                showToast("Đã lưu Key AI cá nhân!");
+            } else {
+                localStorage.removeItem(GEMINI_KEY_STORAGE);
+                showToast("Đã chuyển sang chế độ HLV nội bộ!");
+            }
+            updateAiKeyStatusUI();
+            document.getElementById('ai-key-setup-box').classList.add('hidden');
+        }
+
+        function updateAiKeyStatusUI() {
+            const statusEl = document.getElementById('ai-status-text');
+            if (!statusEl) return;
+            const hasKey = !!(localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
+            statusEl.innerText = hasKey
+                ? "Kết nối Gemini Cloud + Dữ liệu Vai/Bụng/Tạ"
+                : "Sẵn sàng trả lời ngay • Đồng bộ chỉ số Vai/Bụng/Tạ";
+        }
+
+        function askQuickPrompt(question) {
+            const input = document.getElementById('ai-user-input');
+            if (input) input.value = question;
+            handleSendAiChat(new Event('submit'));
+        }
+
+        function appendChatBubble(role, htmlContent) {
+            const box = document.getElementById('ai-chat-messages');
+            if (!box) return;
+            const wrap = document.createElement('div');
+            if (role === 'user') {
+                wrap.className = "ml-auto max-w-[85%] bg-gradient-to-r from-red-500/25 to-orange-500/25 border border-orange-500/40 rounded-2xl rounded-tr-sm p-2.5 text-xs text-white leading-relaxed";
+                wrap.innerText = htmlContent;
+            } else {
+                wrap.className = "bg-studio-950 border border-white/10 rounded-2xl rounded-tl-sm p-2.5 text-xs text-zinc-200 leading-relaxed space-y-1.5";
+                wrap.innerHTML = `
+                    <div class="text-[10px] font-extrabold text-orange-400 flex items-center gap-1">
+                        <i data-lucide="bot" class="w-3.5 h-3.5"></i> HLV WinCat
+                    </div>
+                    <div>${htmlContent}</div>
+                `;
+            }
+            box.appendChild(wrap);
+            box.scrollTop = box.scrollHeight;
+            lucide.createIcons();
+        }
+
+        function formatAiMarkdown(text) {
+            return text
+                .replace(/\*\*(.*?)\*\*/g, '<strong class="text-white font-bold">$1</strong>')
+                .replace(/\n/g, '<br>');
+        }
+
+        function generateSmartLocalCoachReply(question) {
+            const q = question.toLowerCase();
+            const m = appState.measurements;
+            const dayObj = getCurrentDayObj();
+            const isSixMonth = appState.activeProgram === '6month' && SIX_MONTH_LIST.length > 0;
+            const activeProgLabel = isSixMonth
+                ? `Thể Hình 6 Tháng (${SIX_MONTH_LIST[appState.sixMonthPhase].shortTitle})`
+                : `GYM WINCAT Recomp`;
+            const waterLeft = Math.max(0, 2800 - appState.waterMl);
+
+            if (q.includes("điểm danh") || q.includes("chuyên cần") || q.includes("lịch sử") || q.includes("streak") || q.includes("bao nhiêu buổi")) {
+                const stats = getAttendanceStats(attendanceViewYear, attendanceViewMonth);
+                return `
+                    <p><strong>Thống kê Điểm Danh Thực Tế (Không tập = Không tính):</strong></p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>Hôm nay (${formatDisplayDate(stats.todayKey)}):</strong> ${stats.todayDone ? `Đã điểm danh (<strong>${stats.todaySets} hiệp</strong>)` : 'Chưa tập — hãy tick ít nhất 1 hiệp để được tính điểm danh.'}</li>
+                        <li><strong>Tháng này:</strong> <strong>${stats.currentMonthDays} buổi</strong> đã tập.</li>
+                        <li><strong>Tổng số buổi từ trước tới nay:</strong> <strong>${stats.totalDays} buổi</strong>.</li>
+                        <li><strong>Chuỗi liên tục (Streak):</strong> <strong>${stats.streak} ngày</strong>.</li>
+                    </ul>
+                `;
+            }
+
+            if (q.includes("6 tháng") || q.includes("giai đoạn") || q.includes("ppl") || q.includes("phase") || q.includes("tăng tạ")) {
+                return `
+                    <p><strong>Tóm tắt lộ trình Thể Hình 6 Tháng (24 tuần):</strong></p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>GĐ 1 (Tháng 1 • Tuần 1–4):</strong> Tuần 1–2 tập máy Full Body chuẩn form; Tuần 3–4 chuyển sang Upper/Lower với tạ tự do.</li>
+                        <li><strong>GĐ 2 (Tuần 5–14 • 10 tuần PPL):</strong> Tập 6 buổi/tuần (Push – Pull – Legs – Nghỉ – Push – Pull – Legs) để kích thích mỗi nhóm cơ 2 lần/tuần.</li>
+                        <li><strong>GĐ 3 (Tuần 15–24 • 10 tuần Split):</strong> 4 buổi nặng/tuần chuyên biệt (Ngực+Tay sau / Lưng+Tay trước / Vai+Cầu vai / Chân+Bụng).</li>
+                        <li><strong>Quy tắc tăng tạ:</strong> Thử 2 hiệp × 12 reps; nếu nâng nhẹ nhàng cả 2 hiệp thì tăng mức tạ, nếu vừa sức thì giữ nguyên!</li>
+                    </ul>
+                `;
+            }
+
+            if (q.includes("đông máy") || q.includes("thay thế") || q.includes("đổi bài")) {
+                return `
+                    <p>Bạn đang theo <strong>${activeProgLabel}</strong> — <strong>${dayObj.fullDay} (${dayObj.title})</strong>. Nếu máy ở phòng bị chiếm, bạn đổi ngay theo cặp tương đương sau:</p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>Kéo xô cáp / Máy Hammer:</strong> Đổi sang <em>Kéo xô tay đơn dây cáp</em> hoặc <em>Lên xà đơn hỗ trợ</em>.</li>
+                        <li><strong>Ép ngực / Ép vai sau Pec Deck:</strong> Đổi sang <em>Ép ngực tạ đơn trên ghế phẳng</em> hoặc <em>Kéo cáp vai sau (Face Pull)</em>.</li>
+                        <li><strong>Đẩy vai máy ngồi:</strong> Đổi sang <em>Đẩy vai tạ đơn ngồi ghế dựng 80°</em> (mức 7.5–10kg/bên).</li>
+                        <li><strong>Đá đùi trước / sau:</strong> Đổi sang <em>Bulgarian Split Squat</em> hoặc <em>Romanian Deadlift tạ đơn</em>.</li>
+                    </ul>
+                `;
+            }
+
+            if (q.includes("mặn") || q.includes("sưng mặt") || q.includes("tích nước") || q.includes("gọn mặt")) {
+                return `
+                    <p>Để sáng mai dậy khuôn mặt thon gọn, không bị giữ nước vùng má sau bữa ăn mặn tối nay:</p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>Bù nước đào thải Natri:</strong> Hôm nay bạn đã uống <strong>${appState.waterMl}ml</strong>, hãy uống thêm <strong>${waterLeft > 0 ? waterLeft + 'ml' : '500ml'}</strong> chia đều từ giờ đến trước khi ngủ 45 phút.</li>
+                        <li><strong>Bổ sung Kali tự nhiên:</strong> Ăn thêm <strong>1 quả chuối</strong> hoặc 1 đĩa rau cải luộc không chấm mắm để cân bằng điện giải.</li>
+                        <li><strong>Sáng mai thức dậy:</strong> Uống ngay 400ml nước ấm + thực hiện <strong>3 hiệp Thu cằm (Chin Tucks x 15 lần)</strong> và massage vuốt nhẹ từ cằm lên mang tai 2 phút.</li>
+                    </ul>
+                `;
+            }
+
+            if (q.includes("tiến độ") || q.includes("phân tích") || q.includes("chỉ số") || q.includes("mức tạ")) {
+                const ratio = (m.shoulder / m.waist).toFixed(2);
+                const firstWeightedEx = dayObj.exercises ? dayObj.exercises.find(x => x.stepWeight > 0) : null;
+                return `
+                    <p><strong>Báo cáo chỉ số thực tế của bạn (${activeProgLabel}):</strong></p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>Cân nặng:</strong> ${m.weight.toFixed(1)} kg (Đang giữ chuẩn vùng Lean Bulk 61–62kg, không bị sụt cân).</li>
+                        <li><strong>Tỷ lệ Vai / Bụng:</strong> <strong>${m.shoulder} cm / ${m.waist} cm</strong> (Tỷ lệ chữ V = <strong>${ratio}</strong>, mục tiêu 12 tuần là 112 / 76 = 1.47).</li>
+                        <li><strong>Nước uống hôm nay:</strong> ${appState.waterMl} / 2.800 ml.</li>
+                        <li><strong>Lời khuyên tăng tạ:</strong> Bài nào bạn đã tick đủ số hiệp & đạt 12 reps chuẩn form thì buổi sau bấm nút <strong>+${firstWeightedEx ? firstWeightedEx.stepWeight : 2.5}kg</strong> ngay trên thẻ bài tập nhé!</li>
+                    </ul>
+                `;
+            }
+
+            if (q.includes("chén gạo") || q.includes("thực đơn") || q.includes("bữa tối") || q.includes("ăn")) {
+                return `
+                    <p><strong>Gợi ý bữa tối chuẩn từ 1 chén gạo nấu (đã ăn 1 bát lúc 17h15 trước tập):</strong></p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>Tinh bột:</strong> Chỉ ăn <strong>1 bát cơm trắng còn lại</strong> để đủ năng lượng phục hồi cơ vai nhưng không dư calo tích mỡ bụng.</li>
+                        <li><strong>Đạm nạc:</strong> 150–180g ức gà áp chảo (hoặc thịt thăn lợn luộc / cá hấp) + <strong>1 muỗng Whey & 2 trứng luộc</strong> ngay sau tập 30 phút.</li>
+                        <li><strong>Rau & Gia vị:</strong> 1 đĩa bông cải xanh / cải bó xôi luộc, nêm cực nhạt để rút nước gọn mặt.</li>
+                    </ul>
+                `;
+            }
+
+            if (q.includes("đau vai") || q.includes("mỏi khớp") || q.includes("form") || q.includes("bay vai")) {
+                return `
+                    <p>Người có <strong>khung vai hẹp</strong> rất dễ bị cơ cầu vai (traps) gánh hộ lực khi bay vai ngang. Bạn chỉnh lại 3 điểm sau:</p>
+                    <ul class="list-disc pl-4 space-y-1 text-zinc-300 mt-1">
+                        <li><strong>Hạ thấp cầu vai:</strong> Ghìm hai vai xuống thấp trước khi nhấc tạ, tưởng tượng đang đẩy tạ ra xa hai bên tường chứ không nhún vai lên tai.</li>
+                        <li><strong>Nghiêng người về trước 10°:</strong> Đưa hai cánh tay hơi chếch về phía trước mặt góc 30° (mặt phẳng xương bả vai) để khớp vai trượt êm ái, hết lục cục.</li>
+                        <li><strong>Giữ mức tạ 5–7.5kg:</strong> Không dùng tạ quá nặng làm văng lưng, ưu tiên 12–15 reps kiểm soát chậm.</li>
+                    </ul>
+                `;
+            }
+
+            return `
+                <p>Tôi đã ghi nhận câu hỏi của bạn cho hồ sơ <strong>Nam 27T • 1m69 • ${m.weight}kg (Vai ${m.shoulder}cm / Bụng ${m.waist}cm)</strong> — Lộ trình <strong>${activeProgLabel}</strong>:</p>
+                <p class="mt-1 text-zinc-300">Buổi hiện tại: <strong>${dayObj.fullDay} — ${dayObj.title}</strong>. Hãy ưu tiên chuẩn form, kiểm soát nhịp tạ và áp dụng quy tắc <em>2 hiệp 12 reps dễ → tăng tạ</em>, duy trì 1.6–2.2g đạm/kg và uống đủ <strong>2.800ml nước</strong> mỗi ngày. Bạn muốn tôi chi tiết thêm phần nào?</p>
+            `;
+        }
+
+        async function handleSendAiChat(e) {
+            if (e) e.preventDefault();
+            const input = document.getElementById('ai-user-input');
+            if (!input) return;
+            const question = input.value.trim();
+            if (!question) return;
+
+            input.value = '';
+            appendChatBubble('user', question);
+
+            const apiKey = (localStorage.getItem(GEMINI_KEY_STORAGE) || "").trim();
+            if (!apiKey) {
+                setTimeout(() => {
+                    appendChatBubble('bot', generateSmartLocalCoachReply(question));
+                }, 250);
+                return;
+            }
+
+            const sendBtn = document.getElementById('ai-send-btn');
+            if (sendBtn) sendBtn.disabled = true;
+
+            try {
+                const m = appState.measurements;
+                const dayObj = getCurrentDayObj();
+                const isSixMonth = appState.activeProgram === '6month' && SIX_MONTH_LIST.length > 0;
+                const progDesc = isSixMonth
+                    ? `Chương trình Thể Hình 6 Tháng (${SIX_MONTH_LIST[appState.sixMonthPhase].title})`
+                    : `GYM WINCAT Body Recomp`;
+                const sysPrompt = `Bạn là HLV WinCat chuyên về Body Recomp & Thể hình cho nam giới Việt Nam: 27 tuổi, 1m69, ${m.weight}kg, vai ${m.shoulder}cm (vai hẹp), bụng ${m.waist}cm (mỡ bụng), mặt dễ tích nước, đi làm 07h45-17h30, tập lúc 18h15, thói quen nấu 1 chén gạo/bữa. Học viên đang ở lộ trình ${progDesc}, buổi ${dayObj.fullDay} (${dayObj.title}). Trả lời ngắn gọn, thực tế, tiếng Việt có gạch đầu dòng rõ ràng.`;
+
+                const res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=${encodeURIComponent(apiKey)}`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        contents: [{ parts: [{ text: `${sysPrompt}\n\nCâu hỏi của học viên: ${question}` }] }]
+                    })
+                });
+
+                if (!res.ok) throw new Error("API_FALLBACK");
+                const data = await res.json();
+                const replyText = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+                if (replyText) {
+                    appendChatBubble('bot', formatAiMarkdown(replyText));
+                } else {
+                    appendChatBubble('bot', generateSmartLocalCoachReply(question));
+                }
+            } catch (err) {
+                appendChatBubble('bot', generateSmartLocalCoachReply(question));
+            } finally {
+                if (sendBtn) sendBtn.disabled = false;
+            }
+        }
+
+        // =========================================================================
+        // 12. KHỞI CHẠY ỨNG DỤNG
+        // =========================================================================
+        window.onload = function () {
+            loadAppState();
+            renderProgramSwitcherUI();
+            renderWeekDaySelector();
+            renderQuickJumpPills();
+            renderTodayAttendanceBanner();
+            renderExerciseCards();
+            restoreWarmupUI();
+            renderWaterTracker();
+            renderMeasurementsUI();
+            renderAttendanceCalendar();
+            restoreRestTimerIfRunning();
+            updateWakeLockStatusUI();
+            updateAiKeyStatusUI();
+            lucide.createIcons();
+        };
+    </script>
+</body>
+</html>
